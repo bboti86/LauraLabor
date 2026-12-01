@@ -7,9 +7,9 @@
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
     <link rel="apple-touch-icon" href="./icon-192.png">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./vendor/tailwindcss.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="./vendor/confetti.browser.min.js"></script>
     <link rel="stylesheet" href="./styles.css">
     <script src="./app-shared.js"></script>
     <style>
@@ -672,6 +672,8 @@
             }
         }
 
+        let isSavingLocal = false;
+
         function saveProgress() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
@@ -683,7 +685,12 @@
                 }
                 if (window.LauraApp) {
                     const masteredTotal = Object.values(appData.items).filter(i => i.status === 'mastered').length;
-                    LauraApp.setStars('felmero', masteredTotal);
+                    isSavingLocal = true;
+                    try {
+                        LauraApp.setStars('felmero', masteredTotal);
+                    } finally {
+                        isSavingLocal = false;
+                    }
                 }
             } catch (e) {}
 
@@ -1515,6 +1522,20 @@
         window.addEventListener('DOMContentLoaded', () => {
             loadProgress();
             renderDashboard();
+            if (window.LauraApp && LauraApp.onUpdate) {
+                LauraApp.onUpdate(() => {
+                    if (isSavingLocal) return;
+                    loadProgress();
+                    if (sessionState.currentItem && appData.items[sessionState.currentItem.key]) {
+                        sessionState.currentItem = appData.items[sessionState.currentItem.key];
+                    }
+                    if (!document.getElementById('view-dashboard').classList.contains('hidden')) {
+                        renderDashboard();
+                    } else if (sessionState.currentItem && !document.getElementById('view-assess').classList.contains('hidden')) {
+                        updateAssessHeaderBadges(sessionState.currentItem);
+                    }
+                });
+            }
         });
     </script>
 </body>

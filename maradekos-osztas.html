@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Maradékos Osztás & Bennfoglalás Gyakorló 🧺➗</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./vendor/tailwindcss.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="./vendor/confetti.browser.min.js"></script>
     <link rel="stylesheet" href="./styles.css">
     <script src="./app-shared.js"></script>
     <style>
@@ -551,11 +551,8 @@
         }
 
         function awardStars(amount) {
-            totalStars += amount;
+            totalStars = window.LauraApp ? LauraApp.addStars('maradekos', amount) : (totalStars + amount);
             document.getElementById('totalStarsDisplay').textContent = totalStars;
-            if (window.LauraApp) {
-                LauraApp.setStars('maradekos', totalStars);
-            }
         }
 
         // =====================================================
@@ -1076,6 +1073,12 @@
             if (window.LauraApp) {
                 totalStars = LauraApp.getStars('maradekos');
                 document.getElementById('totalStarsDisplay').textContent = totalStars;
+                if (LauraApp.onUpdate) {
+                    LauraApp.onUpdate(() => {
+                        totalStars = LauraApp.getStars('maradekos');
+                        document.getElementById('totalStarsDisplay').textContent = totalStars;
+                    });
+                }
             }
             renderDivisorGrid();
             updateLabView();

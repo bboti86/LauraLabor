@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🧱 Szilárd anyagok – Kísérletek és Munkafüzet (3. osztály)</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./vendor/tailwindcss.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="./vendor/confetti.browser.min.js"></script>
     <link rel="stylesheet" href="./styles.css">
     <script src="./app-shared.js"></script>
     <style>
@@ -968,9 +968,9 @@
         let soundEnabled = true;
 
         function addStars(amount) {
-            stars += amount;
-            document.getElementById('starCounter').textContent = stars;
-            if (window.LauraApp) LauraApp.setStars('szilard', stars);
+            stars = window.LauraApp ? LauraApp.addStars('szilard', amount) : (stars + amount);
+            const el = document.getElementById('starCounter');
+            if (el) el.textContent = stars;
             playTone('win');
             if (typeof confetti === 'function') {
                 confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
@@ -2015,6 +2015,13 @@
                 stars = LauraApp.getStars('szilard');
                 const el = document.getElementById('starCounter');
                 if (el) el.textContent = stars;
+                if (LauraApp.onUpdate) {
+                    LauraApp.onUpdate(() => {
+                        stars = LauraApp.getStars('szilard');
+                        const el = document.getElementById('starCounter');
+                        if (el) el.textContent = stars;
+                    });
+                }
             }
             renderTask1();
             renderTask2();

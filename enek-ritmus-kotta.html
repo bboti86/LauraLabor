@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ének-zene: Ritmusok, Szünetek, Kézjelek & Felső Dó 🎵✨</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./vendor/tailwindcss.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="./vendor/confetti.browser.min.js"></script>
     <link rel="stylesheet" href="./styles.css">
     <script src="./app-shared.js"></script>
     <style>
@@ -534,9 +534,9 @@
             { html: '<svg width="90" height="54" viewBox="0 0 90 54"><circle cx="40" cy="20" r="4" fill="#be123c"/><path d="M40 20 Q47 22 51 16 L43 40" fill="none" stroke="#be123c" stroke-width="3.5" stroke-linecap="round"/></svg>', opts: ['Egész szünet', 'Negyed szünet (szün)', 'Önálló nyolcad szünet (szü)', 'Fél szünet'], ans: 2 },
             { html: '<span class="text-3xl font-black text-rose-700">ti – tá – ti</span>', opts: ['Szinkópa', 'Egész hang', 'Fél szünet', 'Ütemmutató'], ans: 0 },
             { html: '<span class="text-4xl font-black text-rose-700">d\'</span>', opts: ['Alsó dó', 'Felső dó', 'Szó', 'Fá'], ans: 1 },
-            { html: `<div class="w-24 h-18">${getHandSignSvg('m')}</div>`, opts: ['mi (m) – vízszintes tenyér', 'dó (d) – zárt ököl', 'fá (f) – lefelé mutató hüvelykujj', 'ti (t) – mutatóujj'], ans: 0 },
-            { html: `<div class="w-24 h-18">${getHandSignSvg('f')}</div>`, opts: ['szó (s)', 'ré (r)', 'fá (f) – lefelé mutató hüvelykujj', 'lá (l)'], ans: 2 },
-            { html: `<div class="w-24 h-18">${getHandSignSvg('t')}</div>`, opts: ['ti (t) – felfelé mutató ujj', 'dó (d)', 'mi (m)', 'szó (s)'], ans: 0 }
+            { html: `<div class="w-24 h-16">${getHandSignSvg('m')}</div>`, opts: ['mi (m) – vízszintes tenyér', 'dó (d) – zárt ököl', 'fá (f) – lefelé mutató hüvelykujj', 'ti (t) – mutatóujj'], ans: 0 },
+            { html: `<div class="w-24 h-16">${getHandSignSvg('f')}</div>`, opts: ['szó (s)', 'ré (r)', 'fá (f) – lefelé mutató hüvelykujj', 'lá (l)'], ans: 2 },
+            { html: `<div class="w-24 h-16">${getHandSignSvg('t')}</div>`, opts: ['ti (t) – felfelé mutató ujj', 'dó (d)', 'mi (m)', 'szó (s)'], ans: 0 }
         ];
         let mIdx = 0, mLock = false;
         function renderMatch() {
@@ -625,6 +625,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             refreshStars();
+            if (window.LauraApp && LauraApp.onUpdate) LauraApp.onUpdate(refreshStars);
             renderRhythmCards();
             renderSolfege();
             showHighDoVariant(0);

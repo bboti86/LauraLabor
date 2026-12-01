@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kétjegyű Számok Összeadása és Kivonása ➕➖</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./vendor/tailwindcss.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="./vendor/confetti.browser.min.js"></script>
     <link rel="stylesheet" href="./styles.css">
     <script src="./app-shared.js"></script>
     <style>
@@ -653,10 +653,9 @@
         }
 
         function awardStars(n) {
-            totalStars += n;
+            totalStars = window.LauraApp ? LauraApp.addStars('ketjegyu', n) : (totalStars + n);
             starsEarnedInRound += n;
             document.getElementById('totalStarsDisplay').textContent = totalStars;
-            if (window.LauraApp) LauraApp.setStars('ketjegyu', totalStars);
         }
 
         /* =========================================================================
@@ -1360,6 +1359,14 @@
         /* =========================================================================
            INICIALIZÁLÁS INDULÁSKOR
            ========================================================================= */
+        if (window.LauraApp && LauraApp.onUpdate) {
+            LauraApp.onUpdate(() => {
+                totalStars = LauraApp.getStars('ketjegyu');
+                const el = document.getElementById('totalStarsDisplay');
+                if (el) el.textContent = totalStars;
+            });
+        }
+
         window.onload = function() {
             if (window.LauraApp) {
                 totalStars = LauraApp.getStars('ketjegyu');

@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Varázslatos Szorzótábla & Bennfoglaló Gyakorló 🦄</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./vendor/tailwindcss.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="./vendor/confetti.browser.min.js"></script>
     <link rel="stylesheet" href="./styles.css">
     <script src="./app-shared.js"></script>
     <style>
@@ -1208,18 +1208,23 @@
                 playTone('correct');
                 state.correctInRound++;
                 state.streak++;
-                state.totalStars++;
-                state.starsInRound++;
+                let gained = 1;
 
                 // Ha 5-el osztható sorozat, extra csillag és mini konfetti
                 let bonusText = '';
                 if (state.streak > 0 && state.streak % 5 === 0) {
-                    state.totalStars += 2;
-                    state.starsInRound += 2;
+                    gained += 2;
                     bonusText = ` 🔥 ${state.streak}-es sorozat! +2 Bónusz csillag!`;
                     if (typeof confetti === 'function') {
                         confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
                     }
+                }
+                state.starsInRound += gained;
+                if (window.LauraApp) {
+                    state.totalStars = LauraApp.addStars('szorzas', gained);
+                } else {
+                    state.totalStars += gained;
+                    try { localStorage.setItem('varazs_szorzo_stars', state.totalStars.toString()); } catch (e) {}
                 }
 
                 updateHeaderStats();
@@ -1294,10 +1299,6 @@
         function updateHeaderStats() {
             document.getElementById('totalStarsDisplay').textContent = state.totalStars;
             document.getElementById('streakDisplay').textContent = state.streak;
-            try {
-                localStorage.setItem('varazs_szorzo_stars', state.totalStars.toString());
-                if (window.LauraApp) LauraApp.setStars('szorzas', state.totalStars);
-            } catch (e) {}
         }
 
         // ==========================================
@@ -1606,7 +1607,18 @@
         // ==========================================
         // INITIALIZÁLÁS BETÖLTÉSKOR
         // ==========================================
+        if (window.LauraApp && LauraApp.onUpdate) {
+            LauraApp.onUpdate(() => {
+                state.totalStars = LauraApp.getStars('szorzas');
+                const el = document.getElementById('totalStarsDisplay');
+                if (el) el.textContent = state.totalStars;
+            });
+        }
+
         window.onload = function() {
+            if (window.LauraApp) {
+                state.totalStars = LauraApp.getStars('szorzas');
+            }
             updateHeaderStats();
             renderNumberSelector();
             renderStudySection();

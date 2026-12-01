@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Folyadékok Sűrűsége - Inline Labor</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Folyadékok Sűrűsége és Kísérletek</title>
+    <script src="./vendor/tailwindcss.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./styles.css">
     <script src="./app-shared.js"></script>
@@ -159,21 +159,27 @@
                 🧪
             </div>
             <div>
-                <h1 class="text-lg sm:text-2xl font-black tracking-tight">Folyadékok Sűrűsége – Inline Labor</h1>
-                <p class="text-xs sm:text-sm text-sky-100 font-medium">Fedezd fel közvetlenül a csevegésablakban, hogyan úsznak vagy süllyednek a folyadékok!</p>
+                <h1 class="text-lg sm:text-2xl font-black tracking-tight">Folyadékok Sűrűsége és Kísérletek</h1>
+                <p class="text-xs sm:text-sm text-sky-100 font-medium">Fedezd fel a Sűrűségtoronyban, hogyan rétegződnek a folyadékok és hol lebegnek a tárgyak!</p>
             </div>
         </div>
-        <!-- Lapváltó gombok -->
-        <div class="flex bg-black/15 p-1 rounded-2xl backdrop-blur-sm gap-1 shrink-0">
-            <button onclick="switchTab('lab')" id="tab-lab" class="px-3.5 py-1.5 rounded-xl font-extrabold text-xs transition bg-white text-sky-900 shadow-sm">
-                <span>🗼</span> Torony
-            </button>
-            <button onclick="switchTab('micro')" id="tab-micro" class="px-3.5 py-1.5 rounded-xl font-extrabold text-xs transition text-white/90 hover:bg-white/10">
-                <span>🔍</span> Mikroszkóp
-            </button>
-            <button onclick="switchTab('quiz')" id="tab-quiz" class="px-3.5 py-1.5 rounded-xl font-extrabold text-xs transition text-white/90 hover:bg-white/10">
-                <span>🏆</span> Kvíz
-            </button>
+        <!-- Csillagok és lapváltó gombok -->
+        <div class="flex items-center gap-2.5 shrink-0">
+            <div class="flex items-center gap-1.5 bg-amber-50 border-2 border-amber-200 px-3 py-1.5 rounded-2xl shadow-sm">
+                <span class="text-base">⭐</span>
+                <span id="totalStarsDisplay" class="font-black text-amber-700 text-sm sm:text-base">0</span>
+            </div>
+            <div class="flex bg-black/15 p-1 rounded-2xl backdrop-blur-sm gap-1">
+                <button onclick="switchTab('lab')" id="tab-lab" class="px-3.5 py-1.5 rounded-xl font-extrabold text-xs transition bg-white text-sky-900 shadow-sm">
+                    <span>🗼</span> Torony
+                </button>
+                <button onclick="switchTab('micro')" id="tab-micro" class="px-3.5 py-1.5 rounded-xl font-extrabold text-xs transition text-white/90 hover:bg-white/10">
+                    <span>🔍</span> Mikroszkóp
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="px-3.5 py-1.5 rounded-xl font-extrabold text-xs transition text-white/90 hover:bg-white/10">
+                    <span>🏆</span> Kvíz
+                </button>
+            </div>
         </div>
     </div>
 
@@ -219,7 +225,7 @@
                         <div class="flex items-center gap-1"><div class="w-3 h-0.5 bg-slate-600"></div><span class="text-[9px] font-bold text-slate-700">300</span></div>
                         <div class="flex items-center gap-1"><div class="w-2 h-0.5 bg-slate-500"></div><span class="text-[9px] font-bold text-slate-600">150</span></div>
                     </div>
-                    <div id="objects-layer" class="absolute inset-0 pointer-events-auto z-25"></div>
+                    <div id="objects-layer" class="absolute inset-0 pointer-events-auto z-20"></div>
                     <div id="liquids-layer" class="w-full flex flex-col justify-end relative z-10"></div>
                 </div>
             </div>
@@ -402,7 +408,14 @@
         let quizScore = 0;
         let quizAnswered = false;
 
+        function refreshStars() {
+            const el = document.getElementById('totalStarsDisplay');
+            if (el) el.textContent = window.LauraApp ? LauraApp.getStars('suruseg') : 0;
+        }
+
         window.onload = function() {
+            refreshStars();
+            if (window.LauraApp && LauraApp.onUpdate) LauraApp.onUpdate(refreshStars);
             renderLiquidButtons();
             renderObjectButtons();
             initMicroscopeSelects();
@@ -549,7 +562,7 @@
                             <div class="pl-6 flex items-center gap-1 font-extrabold text-xs drop-shadow-xs">
                                 <span>${liq.emoji}</span><span>${liq.name}</span>
                             </div>
-                            <div class="text-[10px] font-black px-1.5 py-0.2 rounded bg-black/15">${liq.density.toFixed(2)}</div>
+                            <div class="text-[10px] font-black px-1.5 py-0.5 rounded bg-black/15">${liq.density.toFixed(2)}</div>
                         </div>`;
                 }).join('');
             }
@@ -585,7 +598,7 @@
                 return `
                     <div onclick="toggleObject('${obj.id}')" title="${obj.name}" class="dropped-object ${isFloating ? 'floating-bob' : ''}" style="bottom: ${bottomPx}px; left: ${obj.horizontalOffset}%;">
                         <span>${obj.emoji}</span>
-                        <span class="absolute -bottom-2.5 px-1 py-0.1 bg-slate-900/85 text-white text-[8px] font-extrabold rounded">${obj.density.toFixed(2)}</span>
+                        <span class="absolute -bottom-2.5 px-1 py-0.5 bg-slate-900/85 text-white text-[8px] font-extrabold rounded">${obj.density.toFixed(2)}</span>
                     </div>`;
             }).join('');
         }
@@ -755,6 +768,7 @@
             if (selectedIdx === item.correct) {
                 quizScore++;
                 if (window.LauraApp) LauraApp.addStars('suruseg', 1);
+                refreshStars();
                 document.getElementById('quiz-score').textContent = `${quizScore} / ${QUIZ_QUESTIONS.length}`;
                 feedback.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300';
                 feedback.innerHTML = `✅ Helyes! ${item.explanation}`;

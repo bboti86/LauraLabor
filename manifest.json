@@ -2,14 +2,14 @@
   "id": "./index.html",
   "name": "Laura Tanulósarka",
   "short_name": "Laura Tanul",
-  "description": "Laura játékos gyakorló alkalmazása – Matematika, Környezetismeret és Digitális kultúra",
+  "description": "Játékos gyakorló alkalmazás – Matematika, Magyar, Angol, Digitális kultúra, Környezetismeret és Ének-zene",
   "lang": "hu",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f5f7fa",
-  "theme_color": "#ff6b6b",
+  "theme_color": "#9333ea",
   "icons": [
     {
       "src": "./icon-192.png",

@@ -7,9 +7,9 @@
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
     <link rel="apple-touch-icon" href="./icon-192.png">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./vendor/tailwindcss.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="./vendor/confetti.browser.min.js"></script>
     <link rel="stylesheet" href="./styles.css">
     <script src="./app-shared.js"></script>
     <style>
@@ -784,10 +784,9 @@
         }
 
         function addStars(amount) {
-            stars += amount;
+            stars = window.LauraApp ? LauraApp.addStars('billentyuzet', amount) : (stars + amount);
             const el = document.getElementById('starCount');
             if (el) el.textContent = stars;
-            if (window.LauraApp) LauraApp.setStars('billentyuzet', stars);
             playTone('win');
         }
 
@@ -1790,6 +1789,13 @@
                 stars = LauraApp.getStars('billentyuzet');
                 const el = document.getElementById('starCount');
                 if (el) el.textContent = stars;
+                if (LauraApp.onUpdate) {
+                    LauraApp.onUpdate(() => {
+                        stars = LauraApp.getStars('billentyuzet');
+                        const el = document.getElementById('starCount');
+                        if (el) el.textContent = stars;
+                    });
+                }
             }
             initStudyTab();
             startFindGame();

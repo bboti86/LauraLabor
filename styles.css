@@ -15,8 +15,11 @@ html[data-theme="girly"] {
     --btn-grad: linear-gradient(135deg, #9333ea 0%, #ec4899 100%);
     --btn-shadow: rgba(219, 39, 119, 0.3);
     --cat-math: #a855f7;
+    --cat-reading: #f59e0b;
+    --cat-english: #ef4444;
     --cat-digital: #ec4899;
     --cat-nature: #10b981;
+    --cat-music: #06b6d4;
 }
 
 html[data-theme="boyish"] {
@@ -31,8 +34,11 @@ html[data-theme="boyish"] {
     --btn-grad: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
     --btn-shadow: rgba(37, 99, 235, 0.3);
     --cat-math: #2563eb;
+    --cat-reading: #f59e0b;
+    --cat-english: #ef4444;
     --cat-digital: #0284c7;
     --cat-nature: #059669;
+    --cat-music: #7c3aed;
 }
 
 html[data-theme="neutral"] {
@@ -47,8 +53,11 @@ html[data-theme="neutral"] {
     --btn-grad: linear-gradient(135deg, #0d9488 0%, #f59e0b 100%);
     --btn-shadow: rgba(13, 148, 136, 0.3);
     --cat-math: #0d9488;
+    --cat-reading: #ea580c;
+    --cat-english: #2563eb;
     --cat-digital: #f59e0b;
     --cat-nature: #16a34a;
+    --cat-music: #8b5cf6;
 }
 
 /* Globális mobil védelem vízszintes elcsúszás ellen (iPhone / Android) */
@@ -306,8 +315,24 @@ body.home-page {
     border-top-color: var(--cat-math);
 }
 
+.category.olvasas {
+    border-top-color: var(--cat-reading);
+}
+
+.category.angol {
+    border-top-color: var(--cat-english);
+}
+
+.category.digitalis {
+    border-top-color: var(--cat-digital);
+}
+
 .category.kornyezet {
     border-top-color: var(--cat-nature);
+}
+
+.category.enek {
+    border-top-color: var(--cat-music);
 }
 
 .category h2 {
@@ -562,3 +587,13 @@ body.home-page {
         text-align: center;
     }
 }
+
+/* ==========================================================================
+   TAILWIND V4 UTILITY FALLBACKOK (TAILWIND V3 KOMPATIBILITÁS)
+   ========================================================================== */
+.border-3 { border-width: 3px; }
+.shadow-xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+.h-18 { height: 4.5rem; }
+.w-18 { width: 4.5rem; }
+.z-25 { z-index: 25; }
+.py-0\.1, .py-0\.2 { padding-top: 0.125rem; padding-bottom: 0.125rem; }

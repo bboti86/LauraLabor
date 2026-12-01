@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🧪 Víz Varázslabor (3. osztály)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./vendor/tailwindcss.js"></script>
   <link rel="stylesheet" href="./styles.css">
   <script src="./app-shared.js"></script>
   <style>
@@ -41,10 +41,16 @@
   <div class="max-w-4xl mx-auto">
     <!-- Fejléc -->
     <header class="text-center mb-6 relative">
-      <div class="flex justify-start mb-3 sm:mb-0 sm:absolute sm:left-0 sm:top-1">
-        <a href="./index.html" class="px-3.5 py-2 rounded-2xl bg-white hover:bg-blue-50 text-blue-900 font-bold text-xs sm:text-sm shadow-sm border border-blue-200 transition flex items-center gap-1.5" title="Vissza a főoldalra">
-          <span>⬅️</span> <span>Főoldal</span>
-        </a>
+      <div class="flex items-center justify-between mb-3 sm:mb-0">
+        <div class="sm:absolute sm:left-0 sm:top-1">
+          <a href="./index.html" class="px-3.5 py-2 rounded-2xl bg-white hover:bg-blue-50 text-blue-900 font-bold text-xs sm:text-sm shadow-sm border border-blue-200 transition flex items-center gap-1.5" title="Vissza a főoldalra">
+            <span>⬅️</span> <span>Főoldal</span>
+          </a>
+        </div>
+        <div class="sm:absolute sm:right-0 sm:top-1 flex items-center gap-1.5 bg-amber-50 border-2 border-amber-200 px-3.5 py-1.5 rounded-2xl shadow-sm">
+          <span class="text-lg">⭐</span>
+          <span id="totalStarsDisplay" class="font-black text-amber-700 text-sm sm:text-base">0</span>
+        </div>
       </div>
       <h1 class="text-3xl md:text-4xl font-extrabold text-blue-900 flex items-center justify-center gap-3">
         <span>🧪</span> Víz Varázslabor <span>💧</span>
@@ -405,12 +411,18 @@
         ${explanationHtml}`;
     }
 
+    function refreshStars() {
+      const el = document.getElementById('totalStarsDisplay');
+      if (el) el.textContent = window.LauraApp ? LauraApp.getStars('vizlabor') : 0;
+    }
+
     function answerQuiz(idx) {
       if (selectedAnswer !== null) return;
       selectedAnswer = idx;
       if (idx === questions[quizIndex].correct) {
         score++;
         if (window.LauraApp) LauraApp.addStars('vizlabor', 1);
+        refreshStars();
       }
       renderQuiz();
     }
@@ -429,6 +441,8 @@
     }
 
     // Inicializálás induláskor
+    refreshStars();
+    if (window.LauraApp && LauraApp.onUpdate) LauraApp.onUpdate(refreshStars);
     updateTemp(20);
     renderProcesses();
     renderQuiz();

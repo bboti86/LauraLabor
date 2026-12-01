@@ -86,6 +86,8 @@
             },
             hiddenLessons: [],
             hiddenLessonsUpdatedAt: 0,
+            resetAt: 0,
+            felmeroResetAt: 0,
             parentPin: '1234',
             updatedAt: Date.now()
         };
@@ -250,6 +252,9 @@
             state.hiddenLessons = [];
         }
         state.hiddenLessons = state.hiddenLessons.filter(k => LESSON_KEYS.includes(k));
+        state.hiddenLessonsUpdatedAt = parseInt(state.hiddenLessonsUpdatedAt, 10) || 0;
+        state.resetAt = parseInt(state.resetAt, 10) || 0;
+        state.felmeroResetAt = parseInt(state.felmeroResetAt, 10) || 0;
         if (!/^\d{4}$/.test(String(state.parentPin || ''))) {
             state.parentPin = '1234';
         }
@@ -289,6 +294,8 @@
                 stars: state.stars,
                 hiddenLessons: state.hiddenLessons,
                 hiddenLessonsUpdatedAt: state.hiddenLessonsUpdatedAt || 0,
+                resetAt: state.resetAt || 0,
+                felmeroResetAt: state.felmeroResetAt || 0,
                 parentPin: state.parentPin || '1234'
             }));
         }
@@ -302,6 +309,15 @@
         const validThemes = ['girly', 'boyish', 'neutral'];
         const t = validThemes.includes(state.theme) ? state.theme : 'girly';
         document.documentElement.setAttribute('data-theme', t);
+        const themeColors = {
+            girly: '#9333ea',
+            boyish: '#2563eb',
+            neutral: '#0d9488'
+        };
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute('content', themeColors[t]);
+        }
     }
 
     // =====================================================
@@ -316,17 +332,27 @@
             el.textContent = name;
         });
 
-        // Ha a dokumentum címében vagy főcímében "Laura" szerepel, kicseréljük a beállított névre
-        if (document.title && document.title.includes('Laura')) {
-            document.title = document.title.replace(/Laura/g, name);
+        // Ha a dokumentum címében "Laura" szerepel, kicseréljük a beállított névre
+        if (!document.documentElement.dataset.originalTitle && document.title && document.title.includes('Laura')) {
+            document.documentElement.dataset.originalTitle = document.title.replace(/Laura/g, '{name}');
         }
+        if (document.documentElement.dataset.originalTitle) {
+            document.title = document.documentElement.dataset.originalTitle.replace(/\{name\}/g, name);
+        }
+
+        // Fejlécek (h1, h2) nem-destruktív frissítése
         document.querySelectorAll('h1, h2').forEach(heading => {
-            if (heading.dataset.originalTemplate) {
-                heading.textContent = heading.dataset.originalTemplate.replace(/\{name\}/g, name);
-            } else if (heading.textContent.includes('Laura')) {
-                heading.dataset.originalTemplate = heading.textContent.replace(/Laura/g, '{name}');
-                heading.textContent = heading.dataset.originalTemplate.replace(/\{name\}/g, name);
-            }
+            if (heading.querySelector('[data-child-name]')) return;
+            heading.childNodes.forEach(node => {
+                if (node.nodeType === Node.TEXT_NODE) {
+                    if (typeof node._originalTemplate === 'string') {
+                        node.nodeValue = node._originalTemplate.replace(/\{name\}/g, name);
+                    } else if (node.nodeValue && node.nodeValue.includes('Laura')) {
+                        node._originalTemplate = node.nodeValue.replace(/Laura/g, '{name}');
+                        node.nodeValue = node._originalTemplate.replace(/\{name\}/g, name);
+                    }
+                }
+            });
         });
     }
 
@@ -383,7 +409,9 @@
             n: state.childName,
             t: state.theme,
             c: state.cloudCode || '',
-            s: state.stars,
+            sa: LESSON_KEYS.map(k => parseInt(state.stars[k], 10) || 0),
+            ra: state.resetAt || 0,
+            fra: state.felmeroResetAt || 0,
             f: fStats.compact || '',
             h: state.hiddenLessons || [],
             hu: state.hiddenLessonsUpdatedAt || 0,
@@ -421,14 +449,48 @@
         if (payload.p && /^\d{4}$/.test(String(payload.p))) {
             state.parentPin = String(payload.p);
         }
-        if (payload.s && typeof payload.s === 'object') {
-            LESSON_KEYS.forEach(k => {
-                const inc = parseInt(payload.s[k], 10) || 0;
-                if (inc > (state.stars[k] || 0)) {
-                    state.stars[k] = inc;
-                }
-            });
+
+        const incRa = parseInt(payload.ra, 10) || 0;
+        const localRa = parseInt(state.resetAt, 10) || 0;
+        if (incRa > localRa) {
+            LESSON_KEYS.forEach(k => { state.stars[k] = 0; });
+            try {
+                localStorage.setItem(SZORZO_STARS_KEY, '0');
+            } catch (e) {}
+            state.resetAt = incRa;
         }
+
+        const incFra = parseInt(payload.fra, 10) || 0;
+        const localFra = parseInt(state.felmeroResetAt, 10) || 0;
+        if (incFra > localFra) {
+            try {
+                localStorage.removeItem(FELMERO_KEY);
+                document.cookie = `${FELMERO_COOKIE}=; max-age=0; path=/; SameSite=Lax`;
+            } catch (e) {}
+            state.stars.felmero = 0;
+            state.felmeroResetAt = incFra;
+        }
+
+        if (incRa >= localRa) {
+            if (Array.isArray(payload.sa)) {
+                LESSON_KEYS.forEach((k, idx) => {
+                    if (k === 'felmero' && localFra > incFra) return;
+                    const inc = parseInt(payload.sa[idx], 10) || 0;
+                    if (inc > (state.stars[k] || 0)) {
+                        state.stars[k] = inc;
+                    }
+                });
+            } else if (payload.s && typeof payload.s === 'object') {
+                LESSON_KEYS.forEach(k => {
+                    if (k === 'felmero' && localFra > incFra) return;
+                    const inc = parseInt(payload.s[k], 10) || 0;
+                    if (inc > (state.stars[k] || 0)) {
+                        state.stars[k] = inc;
+                    }
+                });
+            }
+        }
+
         if (Array.isArray(payload.h)) {
             const incTs = parseInt(payload.hu, 10) || 0;
             const localTs = parseInt(state.hiddenLessonsUpdatedAt, 10) || 0;
@@ -437,11 +499,13 @@
                 state.hiddenLessonsUpdatedAt = incTs;
             }
         }
-        if (payload.f && typeof payload.f === 'string' && payload.f.length === 200) {
+
+        if (incFra >= localFra && typeof payload.f === 'string' && payload.f.length === 200 && /[^0]/.test(payload.f)) {
             restoreFelmeroFromCompact(payload.f);
             const fStats = getFelmeroStats();
             state.stars.felmero = Math.max(state.stars.felmero || 0, fStats.mastered);
         }
+
         state.onboardingDone = true;
         saveState(true);
         applyProfileToDOM();
@@ -673,9 +737,10 @@
         getParentPin: () => /^\d{4}$/.test(String(state.parentPin || '')) ? String(state.parentPin) : '1234',
         resetFelmeroOnly: () => {
             state.stars.felmero = 0;
+            state.felmeroResetAt = Date.now();
             try {
                 localStorage.removeItem(FELMERO_KEY);
-                document.cookie = `${FELMERO_COOKIE}=; max-age=0; path=/`;
+                document.cookie = `${FELMERO_COOKIE}=; max-age=0; path=/; SameSite=Lax`;
             } catch (e) {}
             saveState();
             notifyListeners();
@@ -709,11 +774,36 @@
         syncWithCloud,
         showToast,
         onUpdate,
+        speak: (text, lang = 'en-GB') => {
+            if (text === null || text === undefined || String(text).trim() === '') return false;
+            try {
+                if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
+                    window.AndroidTTS.speak(String(text), lang);
+                    return true;
+                }
+            } catch (e) {}
+            if ('speechSynthesis' in window) {
+                try {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(String(text));
+                    utter.lang = lang;
+                    utter.rate = 0.88;
+                    utter.pitch = 1.05;
+                    window.speechSynthesis.speak(utter);
+                    return true;
+                } catch (e) {}
+            }
+            return false;
+        },
         resetAllStars: () => {
+            const now = Date.now();
             LESSON_KEYS.forEach(k => { state.stars[k] = 0; });
+            state.resetAt = now;
+            state.felmeroResetAt = now;
             try {
                 localStorage.removeItem(SZORZO_STARS_KEY);
                 localStorage.removeItem(FELMERO_KEY);
+                document.cookie = `${FELMERO_COOKIE}=; max-age=0; path=/; SameSite=Lax`;
             } catch (e) {}
             saveState();
             notifyListeners();

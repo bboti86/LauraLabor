@@ -7,9 +7,9 @@
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
     <link rel="apple-touch-icon" href="./icon-192.png">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./vendor/tailwindcss.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="./vendor/confetti.browser.min.js"></script>
     <link rel="stylesheet" href="./styles.css">
     <script src="./app-shared.js"></script>
     <style>
@@ -361,7 +361,12 @@
 
         function speakEnglish(text) {
             playTone('click');
-            if (!soundEnabled || !('speechSynthesis' in window)) return;
+            if (!soundEnabled) return;
+            if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function' && (!window.AndroidTTS.isAvailable || window.AndroidTTS.isAvailable())) {
+                window.AndroidTTS.speak(String(text), 'en-GB');
+                return;
+            }
+            if (!('speechSynthesis' in window)) return;
             try {
                 window.speechSynthesis.cancel();
                 const utter = new SpeechSynthesisUtterance(text);
@@ -377,10 +382,9 @@
         }
 
         function addStars(amount) {
-            stars += amount;
+            stars = window.LauraApp ? LauraApp.addStars('angol_iskola', amount) : (stars + amount);
             const el = document.getElementById('starCount');
             if (el) el.textContent = stars;
-            if (window.LauraApp) LauraApp.setStars('angol_iskola', stars);
             playTone('win');
         }
 
@@ -747,6 +751,13 @@
                 stars = LauraApp.getStars('angol_iskola');
                 const el = document.getElementById('starCount');
                 if (el) el.textContent = stars;
+                if (LauraApp.onUpdate) {
+                    LauraApp.onUpdate(() => {
+                        stars = LauraApp.getStars('angol_iskola');
+                        const el = document.getElementById('starCount');
+                        if (el) el.textContent = stars;
+                    });
+                }
             }
             renderSchoolCards();
             renderPackGame();

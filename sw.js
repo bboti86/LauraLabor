@@ -1,4 +1,4 @@
-const CACHE_NAME = 'laura-tanulosarka-v37';
+const CACHE_NAME = 'laura-tanulosarka-v38';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -7,6 +7,8 @@ const ASSETS_TO_CACHE = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
+  './vendor/tailwindcss.js',
+  './vendor/confetti.browser.min.js',
   './szilard-anyagok.html',
   './legnemu-anyagok.html',
   './folyadekok.html',

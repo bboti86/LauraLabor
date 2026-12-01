@@ -10,8 +10,8 @@ android {
         applicationId "hu.bboti86.lauralabor"
         minSdk 24
         targetSdk 34
-        versionCode 8
-        versionName "1.0.7"
+        versionCode 9
+        versionName "1.0.8"
     }
 
     signingConfigs {
@@ -50,6 +50,7 @@ tasks.register('copyWebAssets', Copy) {
         include '*.json'
         include '*.png'
         include '*.jpg'
+        include 'vendor/**'
     }
     into layout.projectDirectory.dir('src/main/assets/www')
 }
