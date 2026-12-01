@@ -368,6 +368,30 @@
     </div>
 
     <!-- ================================================================== -->
+    <!-- 2/A. SZÜLŐI PIN-KÓD ZÁR (BEÁLLÍTÁSOK VÉDELME)                      -->
+    <!-- ================================================================== -->
+    <div id="pinGateModal" class="laura-modal-backdrop hidden" onclick="if(event.target===this) closePinGateModal()">
+        <div class="laura-modal-card" style="max-width:380px;text-align:center;">
+            <div style="font-size:2.6rem;line-height:1;margin-bottom:8px;">🔒</div>
+            <h2 style="margin:0 0 6px 0;font-size:1.3rem;font-weight:900;color:#0f172a;">
+                Szülői zár
+            </h2>
+            <p style="margin:0 0 14px 0;font-size:0.84rem;color:#475569;font-weight:700;">
+                Add meg a 4 számjegyű szülői PIN-kódot a Beállítások megnyitásához!<br>
+                <span style="font-size:0.75rem;color:#94a3b8;">(Alapértelmezett PIN: 1234)</span>
+            </p>
+            <input type="password" id="pinGateInput" inputmode="numeric" maxlength="4" class="laura-input" style="text-align:center;font-size:1.6rem;letter-spacing:0.4em;font-weight:900;margin-bottom:10px;" placeholder="••••" onkeydown="if(event.key==='Enter') verifyParentPin()">
+            <div id="pinGateError" style="display:none;margin-bottom:10px;padding:7px 10px;border-radius:10px;background:#ffe4e6;color:#be123c;font-size:0.8rem;font-weight:800;">
+                ❌ Hibás PIN-kód! Próbáld újra.
+            </div>
+            <div style="display:flex;gap:8px;">
+                <button onclick="closePinGateModal()" class="laura-secondary-btn" style="flex:1;">Mégse</button>
+                <button onclick="verifyParentPin()" class="laura-primary-btn" style="flex:1;">🔓 Belépés</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
     <!-- 2. BEÁLLÍTÁSOK ÉS FELHŐ-SZINKRON MODÁLIS ABLAK                     -->
     <!-- ================================================================== -->
     <div id="settingsModal" class="laura-modal-backdrop hidden" onclick="if(event.target===this) closeSettingsModal()">
@@ -487,18 +511,34 @@
                 </a>
             </div>
 
+            <!-- 6. Szülői PIN-kód módosítása -->
+            <div style="margin-bottom:18px;background:#fff7ed;border:2px solid #fed7aa;border-radius:18px;padding:14px;">
+                <div style="font-size:0.9rem;font-weight:900;color:#9a3412;margin-bottom:4px;">
+                    🔒 4. Szülői PIN-kód (4 számjegy)
+                </div>
+                <p style="margin:0 0 8px 0;font-size:0.76rem;color:#c2410c;font-weight:600;">
+                    Ez a kód védi a Beállításokat és az eredmények nullázását a véletlen nyomkodástól.
+                </p>
+                <input type="text" id="settingsPinInput" inputmode="numeric" maxlength="4" class="laura-input" style="max-width:140px;text-align:center;font-weight:900;letter-spacing:0.25em;" placeholder="1234">
+            </div>
+
             <!-- Mentés és Nullázás gombok -->
             <div style="display:flex;flex-direction:column;gap:10px;">
                 <button onclick="saveSettingsFromModal()" class="laura-primary-btn">
                     💾 Beállítások mentése
                 </button>
-                <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:6px;">
                     <span id="cookieConsentStatusText" style="font-size:0.75rem;color:#64748b;font-weight:700;">
                         🍪 Sütik engedélyezve
                     </span>
-                    <button onclick="confirmResetAllStars()" style="background:none;border:none;color:#e11d48;font-size:0.78rem;font-weight:800;cursor:pointer;text-decoration:underline;">
-                        🗑️ Összes csillag nullázása
-                    </button>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                        <button onclick="confirmResetFelmeroOnly()" style="background:none;border:none;color:#d97706;font-size:0.78rem;font-weight:800;cursor:pointer;text-decoration:underline;">
+                            🧹 200-as Felmérő nullázása
+                        </button>
+                        <button onclick="confirmResetAllStars()" style="background:none;border:none;color:#e11d48;font-size:0.78rem;font-weight:800;cursor:pointer;text-decoration:underline;">
+                            🗑️ Összes csillag nullázása
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -802,12 +842,23 @@
             }
         }
 
-        function openSettingsModal() {
+        function openSettingsModal(bypassPin = false) {
+            if (!bypassPin) {
+                document.getElementById('pinGateInput').value = '';
+                document.getElementById('pinGateError').style.display = 'none';
+                document.getElementById('pinGateModal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('pinGateInput').focus(), 80);
+                return;
+            }
             const profile = LauraApp.getProfile();
             selectedThemeDraft = profile.theme || 'girly';
             hiddenLessonsDraft = new Set(LauraApp.getHiddenLessons ? LauraApp.getHiddenLessons() : []);
             document.getElementById('settingsNameInput').value = profile.childName || 'Laura';
             document.getElementById('settingsCloudInput').value = profile.cloudCode || '';
+            const pinEl = document.getElementById('settingsPinInput');
+            if (pinEl && LauraApp.getParentPin) {
+                pinEl.value = LauraApp.getParentPin();
+            }
             document.getElementById('qrCodePreviewBox').style.display = 'none';
             document.getElementById('cloudSyncStatusMsg').style.display = 'none';
             const statusText = document.getElementById('cookieConsentStatusText');
@@ -821,6 +872,23 @@
             document.getElementById('settingsModal').classList.remove('hidden');
         }
 
+        function closePinGateModal() {
+            document.getElementById('pinGateModal').classList.add('hidden');
+        }
+
+        function verifyParentPin() {
+            const entered = (document.getElementById('pinGateInput').value || '').trim();
+            const expected = (window.LauraApp && LauraApp.getParentPin) ? LauraApp.getParentPin() : '1234';
+            if (entered === expected) {
+                closePinGateModal();
+                openSettingsModal(true);
+            } else {
+                document.getElementById('pinGateError').style.display = 'block';
+                document.getElementById('pinGateInput').value = '';
+                document.getElementById('pinGateInput').focus();
+            }
+        }
+
         function closeSettingsModal() {
             // Ha nem mentett, visszaállítjuk az eredeti témát
             const profile = LauraApp.getProfile();
@@ -831,12 +899,19 @@
         function saveSettingsFromModal() {
             const nameVal = document.getElementById('settingsNameInput').value.trim() || 'Laura';
             const cloudVal = document.getElementById('settingsCloudInput').value.trim();
+            const pinRaw = (document.getElementById('settingsPinInput')?.value || '').trim();
+
+            if (pinRaw && !/^\d{4}$/.test(pinRaw)) {
+                LauraApp.showToast('⚠️ A szülői PIN-kódnak pontosan 4 számjegyből kell állnia!');
+                return;
+            }
 
             LauraApp.updateProfile({
                 childName: nameVal,
                 theme: selectedThemeDraft,
                 cloudCode: cloudVal,
                 hiddenLessons: Array.from(hiddenLessonsDraft),
+                parentPin: /^\d{4}$/.test(pinRaw) ? pinRaw : undefined,
                 onboardingDone: true
             });
 
@@ -891,6 +966,14 @@
                 box.style.display = 'block';
             } else {
                 box.style.display = 'none';
+            }
+        }
+
+        function confirmResetFelmeroOnly() {
+            if (confirm('Biztosan szeretnéd nullázni a 200-as Szorzó és Bennfoglaló Felmérőt? (A többi lecke csillagai megmaradnak.)')) {
+                if (LauraApp.resetFelmeroOnly) LauraApp.resetFelmeroOnly();
+                updateHomeSummaryUI();
+                LauraApp.showToast('🧹 A 200-as Felmérő nullázva lett.');
             }
         }
 

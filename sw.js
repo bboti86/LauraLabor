@@ -1,4 +1,4 @@
-const CACHE_NAME = 'laura-tanulosarka-v36';
+const CACHE_NAME = 'laura-tanulosarka-v37';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

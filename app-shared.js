@@ -86,6 +86,7 @@
             },
             hiddenLessons: [],
             hiddenLessonsUpdatedAt: 0,
+            parentPin: '1234',
             updatedAt: Date.now()
         };
     }
@@ -249,6 +250,9 @@
             state.hiddenLessons = [];
         }
         state.hiddenLessons = state.hiddenLessons.filter(k => LESSON_KEYS.includes(k));
+        if (!/^\d{4}$/.test(String(state.parentPin || ''))) {
+            state.parentPin = '1234';
+        }
 
         // Szinkronizáció a korábbi szorzótábla csillagokkal és a 200-as felmérővel
         try {
@@ -284,7 +288,8 @@
                 cloudCode: state.cloudCode,
                 stars: state.stars,
                 hiddenLessons: state.hiddenLessons,
-                hiddenLessonsUpdatedAt: state.hiddenLessonsUpdatedAt || 0
+                hiddenLessonsUpdatedAt: state.hiddenLessonsUpdatedAt || 0,
+                parentPin: state.parentPin || '1234'
             }));
         }
 
@@ -381,7 +386,8 @@
             s: state.stars,
             f: fStats.compact || '',
             h: state.hiddenLessons || [],
-            hu: state.hiddenLessonsUpdatedAt || 0
+            hu: state.hiddenLessonsUpdatedAt || 0,
+            p: state.parentPin || '1234'
         };
         const json = JSON.stringify(payload);
         return btoa(unescape(encodeURIComponent(json)))
@@ -411,6 +417,9 @@
         }
         if (payload.c && typeof payload.c === 'string' && payload.c.length >= 3) {
             state.cloudCode = normalizeCloudKey(payload.c);
+        }
+        if (payload.p && /^\d{4}$/.test(String(payload.p))) {
+            state.parentPin = String(payload.p);
         }
         if (payload.s && typeof payload.s === 'object') {
             LESSON_KEYS.forEach(k => {
@@ -654,8 +663,21 @@
                 state.hiddenLessons = Array.from(new Set(updates.hiddenLessons.filter(k => LESSON_KEYS.includes(k))));
                 state.hiddenLessonsUpdatedAt = Date.now();
             }
+            if (typeof updates.parentPin === 'string' && /^\d{4}$/.test(updates.parentPin.trim())) {
+                state.parentPin = updates.parentPin.trim();
+            }
             saveState();
             applyProfileToDOM();
+            notifyListeners();
+        },
+        getParentPin: () => /^\d{4}$/.test(String(state.parentPin || '')) ? String(state.parentPin) : '1234',
+        resetFelmeroOnly: () => {
+            state.stars.felmero = 0;
+            try {
+                localStorage.removeItem(FELMERO_KEY);
+                document.cookie = `${FELMERO_COOKIE}=; max-age=0; path=/`;
+            } catch (e) {}
+            saveState();
             notifyListeners();
         },
         getHiddenLessons: () => Array.isArray(state.hiddenLessons) ? state.hiddenLessons.slice() : [],
