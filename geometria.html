@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometria Alapjai: Vonalak és Síkidomok 📐✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app-shared.js"></script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #EEF2FF 0%, #E0F2FE 50%, #F3E8FF 100%);
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .bouncy-btn { transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .bouncy-btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.02); }
+        .bouncy-btn:active:not(:disabled) { transform: translateY(1px) scale(0.97); }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .animate-pop { animation: popIn 0.28s ease-out forwards; }
+    </style>
+</head>
+<body class="text-slate-800 pb-14">
+
+    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-30 border-b border-indigo-100">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center gap-2.5">
+                <a href="./index.html" class="px-3 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-xs shrink-0">
+                    <span>⬅️</span> <span class="hidden sm:inline">Főoldal</span>
+                </a>
+                <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('learn')">
+                    <span class="text-3xl sm:text-4xl">📐</span>
+                    <div>
+                        <h1 class="text-base sm:text-2xl font-black bg-gradient-to-r from-indigo-600 via-sky-500 to-purple-600 bg-clip-text text-transparent leading-tight">
+                            Geometria Alapjai: Vonalak & Síkidomok
+                        </h1>
+                        <p class="text-xs font-bold text-slate-400 hidden sm:block">
+                            Párhuzamos, merőleges, derékszög, háromszög, négyszög, téglalap és négyzet ✨
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5 bg-amber-50 border-2 border-amber-200 px-3 py-1.5 rounded-2xl shadow-sm">
+                    <span class="text-xl">⭐</span>
+                    <span id="totalStarsDisplay" class="font-black text-amber-600 text-base sm:text-lg">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-5xl mx-auto px-4 mt-5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-white/80 backdrop-blur-sm p-2 rounded-3xl shadow-sm border border-indigo-100">
+            <button onclick="switchTab('learn')" id="tab-learn" class="tab-btn py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow-md">
+                <span>📐</span> <span>1. Alapfogalmak</span>
+            </button>
+            <button onclick="switchTab('spotter')" id="tab-spotter" class="tab-btn py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-indigo-50">
+                <span>🔍</span> <span>2. Alakzatvadász</span>
+            </button>
+            <button onclick="switchTab('truefalse')" id="tab-truefalse" class="tab-btn py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-indigo-50">
+                <span>⚖️</span> <span>3. Igaz / Hamis</span>
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-indigo-50">
+                <span>🏆</span> <span>4. Kvíz</span>
+            </button>
+        </div>
+    </div>
+
+    <main class="max-w-5xl mx-auto px-4 mt-6">
+
+        <!-- 1. FÜL: ALAPFOGALMAK INTERAKTÍV TÁBLA -->
+        <section id="section-learn" class="animate-pop space-y-6">
+            <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border-2 border-indigo-100">
+                <h2 class="text-2xl font-black text-slate-800 mb-2 flex items-center gap-2">
+                    <span>📐</span> Válassz egy fogalmat vagy síkidomot!
+                </h2>
+                <p class="text-sm font-bold text-slate-500 mb-4">
+                    Kattints a gombokra, és nézd meg a rajzon a legfontosabb tulajdonságokat!
+                </p>
+
+                <div class="flex flex-wrap gap-2 mb-5" id="conceptButtons"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-slate-50 border-2 border-slate-200 rounded-3xl p-5">
+                    <div class="md:col-span-5 flex justify-center">
+                        <svg id="conceptSvg" viewBox="0 0 240 180" class="w-full max-w-[260px] bg-white rounded-2xl border-2 border-indigo-100 shadow-inner p-2"></svg>
+                    </div>
+                    <div class="md:col-span-7 space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <span id="cBadge" class="px-3 py-1 rounded-full bg-indigo-600 text-white font-black text-xs"></span>
+                            <h3 id="cTitle" class="text-xl sm:text-2xl font-black text-slate-800"></h3>
+                        </div>
+                        <p id="cDesc" class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed"></p>
+                        <div id="cTip" class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3.5 text-xs sm:text-sm font-extrabold text-amber-900"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gyors összehasonlító: Négyszög -> Téglalap -> Négyzet -->
+            <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-lg border-2 border-indigo-100">
+                <h3 class="text-lg sm:text-xl font-black text-slate-800 mb-3 flex items-center gap-2">
+                    <span>💡</span> A Négyszögek Családfája (Fontos trükk!)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm font-bold">
+                    <div class="p-4 rounded-2xl bg-sky-50 border-2 border-sky-200">
+                        <div class="font-black text-sky-900 text-base mb-1">1. Négyszög</div>
+                        <div class="text-sky-800 text-xs sm:text-sm">Minden olyan zárt síkidom, aminek <strong>4 oldala</strong> és <strong>4 csúcsa</strong> van (pl. trapéz, rombusz, téglalap, négyzet).</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-purple-50 border-2 border-purple-200">
+                        <div class="font-black text-purple-900 text-base mb-1">2. Téglalap</div>
+                        <div class="text-purple-800 text-xs sm:text-sm">Különleges négyszög: minden szöge <strong>derékszög</strong>, és a <strong>szemközti oldalai egyenlők</strong> és párhuzamosak.</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200">
+                        <div class="font-black text-emerald-900 text-base mb-1">3. Négyzet</div>
+                        <div class="text-emerald-800 text-xs sm:text-sm">A legkülönlegesebb téglalap! Minden szöge <strong>derékszög</strong>, és <strong>mind a 4 oldala egyenlő</strong>! (Tehát minden négyzet téglalap is!)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. FÜL: ALAKZATVADÁSZ -->
+        <section id="section-spotter" class="hidden animate-pop">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-indigo-100 max-w-2xl mx-auto text-center">
+                <h2 class="text-2xl font-black text-slate-800 mb-2">🔍 Mit ábrázol a rajz?</h2>
+                <div class="my-4 flex justify-center">
+                    <svg id="spotSvg" viewBox="0 0 240 180" class="w-64 bg-slate-50 border-2 border-indigo-200 rounded-3xl p-2"></svg>
+                </div>
+                <div id="spotOpts" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 text-left"></div>
+                <div id="spotFb" class="hidden rounded-2xl p-3 font-extrabold text-sm mb-3"></div>
+                <button onclick="nextSpot()" id="spotNextBtn" class="hidden bouncy-btn px-6 py-3 rounded-2xl bg-indigo-600 text-white font-black text-sm">Következő ➡️</button>
+            </div>
+        </section>
+
+        <!-- 3. FÜL: IGAZ VAGY HAMIS? -->
+        <section id="section-truefalse" class="hidden animate-pop">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-indigo-100 max-w-2xl mx-auto text-center">
+                <h2 class="text-2xl font-black text-slate-800 mb-2">⚖️ Igaz vagy Hamis?</h2>
+                <p class="text-sm font-bold text-slate-500 mb-4">Döntsd el az állításról, hogy igaz-e a geometriában!</p>
+                <div id="tfStatement" class="text-lg sm:text-xl font-black text-indigo-950 bg-indigo-50 border-2 border-indigo-200 rounded-3xl p-6 mb-5"></div>
+                <div class="grid grid-cols-2 gap-4 max-w-md mx-auto mb-4">
+                    <button onclick="answerTF(true)" id="tfBtnTrue" class="bouncy-btn py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-lg shadow">✔️ IGAZ</button>
+                    <button onclick="answerTF(false)" id="tfBtnFalse" class="bouncy-btn py-4 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-black text-lg shadow">❌ HAMIS</button>
+                </div>
+                <div id="tfFb" class="hidden rounded-2xl p-4 font-extrabold text-sm mb-4"></div>
+                <button onclick="nextTF()" id="tfNextBtn" class="hidden bouncy-btn px-6 py-3 rounded-2xl bg-indigo-600 text-white font-black text-sm">Következő állítás ➡️</button>
+            </div>
+        </section>
+
+        <!-- 4. FÜL: 12 KÉRDÉSES KVÍZ -->
+        <section id="section-quiz" class="hidden animate-pop">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-indigo-100 max-w-2xl mx-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <span id="quizProgress" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 font-black text-xs">1 / 12</span>
+                    <span id="quizScore" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-black text-xs">Pont: 0</span>
+                </div>
+                <div id="quizBody"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const LESSON_KEY = 'geometria';
+        function refreshStars() {
+            document.getElementById('totalStarsDisplay').textContent = window.LauraApp ? LauraApp.getStars(LESSON_KEY) : 0;
+        }
+        function addStar() {
+            if (window.LauraApp) LauraApp.addStars(LESSON_KEY, 1);
+            refreshStars();
+            if (typeof confetti === 'function') confetti({ particleCount: 35, spread: 55, origin: { y: 0.7 } });
+        }
+
+        function switchTab(tab) {
+            ['learn', 'spotter', 'truefalse', 'quiz'].forEach(t => {
+                document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tab-${t}`);
+                btn.className = t === tab
+                    ? 'tab-btn py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow-md'
+                    : 'tab-btn py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-indigo-50';
+            });
+        }
+
+        // 1. FÜL: Alapfogalmak
+        const CONCEPTS = [
+            {
+                id: 'parallel',
+                btn: '⫽ Párhuzamos',
+                badge: 'Vonalak viszonya',
+                title: 'Párhuzamos egyenesek (⫽)',
+                desc: 'Két olyan egyenes, amelyek ugyanabban a síkban futnak, mindig pontosan ugyanolyan távolságra vannak egymástól, és SOHA nem találkoznak.',
+                tip: '🚂 Olyanok, mint a vonatsínek vagy a vonalas füzet sorai!',
+                svg: `<line x1="25" y1="60" x2="215" y2="40" stroke="#4f46e5" stroke-width="5" stroke-linecap="round"/>
+                      <line x1="25" y1="125" x2="215" y2="105" stroke="#0ea5e9" stroke-width="5" stroke-linecap="round"/>
+                      <line x1="120" y1="50" x2="120" y2="115" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+                      <text x="120" y="160" text-anchor="middle" font-size="14" font-weight="900" fill="#4f46e5">Sosem metszik egymást!</text>`
+            },
+            {
+                id: 'perpendicular',
+                btn: '⊥ Merőleges',
+                badge: 'Vonalak viszonya',
+                title: 'Merőleges egyenesek (⊥)',
+                desc: 'Két olyan metsző egyenes, amelyek pontosan DERÉKSZÖGBEN (90°-ban) találkoznak egymással.',
+                tip: '➕ Olyanok, mint a pluszjel (+), a keresztutca, vagy a szoba két fala a sarokban!',
+                svg: `<line x1="35" y1="100" x2="205" y2="100" stroke="#4f46e5" stroke-width="5" stroke-linecap="round"/>
+                      <line x1="120" y1="25" x2="120" y2="155" stroke="#ec4899" stroke-width="5" stroke-linecap="round"/>
+                      <rect x="120" y="78" width="22" height="22" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/>
+                      <circle cx="131" cy="89" r="2.5" fill="#ca8a04"/>`
+            },
+            {
+                id: 'rightangle',
+                btn: '∟ Derékszög',
+                badge: 'Szögek',
+                title: 'A Derékszög (90°)',
+                desc: 'A szabályos „sarok-szög”! Pontosan ekkora szög van egy füzet, egy könyv vagy egy ajtó sarkánál. Derékszögű vonalzóval ellenőrizzük.',
+                tip: '📏 Jele a rajzokon a kis sarokba rajzolt négyzet vagy a ponttal jelölt ív!',
+                svg: `<polyline points="60,30 60,135 190,135" fill="none" stroke="#4f46e5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M60 105 A30 30 0 0 1 90 135" fill="#fef08a" stroke="#eab308" stroke-width="3"/>
+                      <circle cx="72" cy="123" r="3.5" fill="#ca8a04"/>
+                      <text x="135" y="95" font-size="16" font-weight="900" fill="#ca8a04">90°</text>`
+            },
+            {
+                id: 'triangle',
+                btn: '🔺 Háromszög',
+                badge: 'Síkidom',
+                title: 'A Háromszög',
+                desc: '3 egyenes oldala, 3 csúcsa és 3 belső szöge van. Sokféle formája lehet (hegyes, tompa vagy akár derékszögű is)!',
+                tip: '🔺 Gondolj a pizzára, a közlekedési táblára vagy a piramis oldalára!',
+                svg: `<polygon points="120,25 40,145 200,145" fill="#fde68a" stroke="#d97706" stroke-width="4.5" stroke-linejoin="round"/>
+                      <circle cx="120" cy="25" r="5" fill="#be123c"/><circle cx="40" cy="145" r="5" fill="#be123c"/><circle cx="200" cy="145" r="5" fill="#be123c"/>
+                      <text x="120" y="168" text-anchor="middle" font-size="13" font-weight="900" fill="#92400e">3 oldal • 3 csúcs • 3 szög</text>`
+            },
+            {
+                id: 'quad',
+                btn: '⏢ Négyszög',
+                badge: 'Síkidom',
+                title: 'A Négyszög',
+                desc: 'Minden olyan zárt síkidom, amelynek pontosan 4 egyenes oldala, 4 csúcsa és 4 szöge van. A szögeinek nem kötelező derékszögnek lenniük!',
+                tip: '🪁 Ilyen például a papírsárkány (deltoid), a trapéz vagy a rombusz is!',
+                svg: `<polygon points="65,35 175,45 205,140 40,130" fill="#bae6fd" stroke="#0284c7" stroke-width="4.5" stroke-linejoin="round"/>
+                      <circle cx="65" cy="35" r="5" fill="#0369a1"/><circle cx="175" cy="45" r="5" fill="#0369a1"/>
+                      <circle cx="205" cy="140" r="5" fill="#0369a1"/><circle cx="40" cy="130" r="5" fill="#0369a1"/>
+                      <text x="120" y="168" text-anchor="middle" font-size="13" font-weight="900" fill="#0369a1">4 oldal • 4 csúcs • 4 szög</text>`
+            },
+            {
+                id: 'rectangle',
+                btn: '▭ Téglalap',
+                badge: 'Különleges négyszög',
+                title: 'A Téglalap',
+                desc: 'Olyan négyszög, amelynek MIND A 4 szöge derékszög! A szemközti oldalai egyenlő hosszúak és párhuzamosak egymással.',
+                tip: '🚪 Ilyen az ajtó, az okostelefon, a füzetlap vagy a focipálya!',
+                svg: `<rect x="40" y="40" width="160" height="95" fill="#e9d5ff" stroke="#7e22ce" stroke-width="4.5"/>
+                      <rect x="40" y="40" width="14" height="14" fill="none" stroke="#eab308" stroke-width="2.5"/>
+                      <rect x="186" y="40" width="14" height="14" fill="none" stroke="#eab308" stroke-width="2.5"/>
+                      <rect x="40" y="121" width="14" height="14" fill="none" stroke="#eab308" stroke-width="2.5"/>
+                      <rect x="186" y="121" width="14" height="14" fill="none" stroke="#eab308" stroke-width="2.5"/>
+                      <text x="120" y="162" text-anchor="middle" font-size="13" font-weight="900" fill="#6b21a8">4 derékszög • szemközti oldalak egyenlők</text>`
+            },
+            {
+                id: 'square',
+                btn: '🟪 Négyzet',
+                badge: 'Szuper-téglalap',
+                title: 'A Négyzet',
+                desc: 'Olyan különleges téglalap, amelynek MIND A 4 szöge derékszög, ÉS MIND A 4 oldala pontosan egyenlő hosszú!',
+                tip: '🎲 Ilyen a dobókocka egy oldala vagy a sakktábla egy mezője! Akkor is négyzet marad, ha elforgatjuk!',
+                svg: `<rect x="70" y="32" width="100" height="100" fill="#bbf7d0" stroke="#15803d" stroke-width="4.5"/>
+                      <rect x="70" y="32" width="14" height="14" fill="none" stroke="#eab308" stroke-width="2.5"/>
+                      <rect x="156" y="32" width="14" height="14" fill="none" stroke="#eab308" stroke-width="2.5"/>
+                      <rect x="70" y="118" width="14" height="14" fill="none" stroke="#eab308" stroke-width="2.5"/>
+                      <rect x="156" y="118" width="14" height="14" fill="none" stroke="#eab308" stroke-width="2.5"/>
+                      <text x="120" y="162" text-anchor="middle" font-size="13" font-weight="900" fill="#166534">4 derékszög • MIND a 4 oldal egyenlő!</text>`
+            }
+        ];
+
+        function selectConcept(idx) {
+            const container = document.getElementById('conceptButtons');
+            container.innerHTML = CONCEPTS.map((c, i) => `
+                <button onclick="selectConcept(${i})" class="bouncy-btn px-3.5 py-2 rounded-2xl font-black text-xs sm:text-sm ${i === idx ? 'bg-indigo-600 text-white shadow-md' : 'bg-slate-100 hover:bg-indigo-50 text-slate-700'}">
+                    ${c.btn}
+                </button>
+            `).join('');
+            const c = CONCEPTS[idx];
+            document.getElementById('conceptSvg').innerHTML = c.svg;
+            document.getElementById('cBadge').textContent = c.badge;
+            document.getElementById('cTitle').textContent = c.title;
+            document.getElementById('cDesc').textContent = c.desc;
+            document.getElementById('cTip').textContent = c.tip;
+        }
+
+        // 2. FÜL: Alakzatvadász
+        const SPOT_ITEMS = [
+            {
+                svg: `<line x1="25" y1="55" x2="215" y2="55" stroke="#4f46e5" stroke-width="5"/><line x1="25" y1="120" x2="215" y2="120" stroke="#0ea5e9" stroke-width="5"/>`,
+                opts: ['Párhuzamos egyenesek', 'Merőleges egyenesek', 'Háromszög', 'Négyzet'],
+                ans: 0
+            },
+            {
+                svg: `<line x1="40" y1="90" x2="200" y2="90" stroke="#4f46e5" stroke-width="5"/><line x1="120" y1="20" x2="120" y2="160" stroke="#ec4899" stroke-width="5"/><rect x="120" y="72" width="18" height="18" fill="#fef08a" stroke="#eab308" stroke-width="2"/>`,
+                opts: ['Párhuzamos egyenesek', 'Merőleges egyenesek', 'Téglalap', 'Háromszög'],
+                ans: 1
+            },
+            {
+                svg: `<g transform="rotate(45 120 90)"><rect x="78" y="48" width="84" height="84" fill="#bbf7d0" stroke="#15803d" stroke-width="4.5"/></g>`,
+                opts: ['Háromszög', 'Elforgatott négyzet (minden oldala egyenlő és 4 derékszöge van!)', 'Párhuzamos vonalak', 'Kör'],
+                ans: 1
+            },
+            {
+                svg: `<rect x="35" y="50" width="170" height="80" fill="#e9d5ff" stroke="#7e22ce" stroke-width="4.5"/>`,
+                opts: ['Négyzet', 'Téglalap', 'Háromszög', 'Derékszög'],
+                ans: 1
+            },
+            {
+                svg: `<polygon points="120,25 35,145 205,145" fill="#fde68a" stroke="#d97706" stroke-width="4.5"/>`,
+                opts: ['Négyszög', 'Háromszög', 'Téglalap', 'Párhuzamos egyenesek'],
+                ans: 1
+            },
+            {
+                svg: `<polygon points="65,35 185,45 205,145 45,130" fill="#bae6fd" stroke="#0284c7" stroke-width="4.5"/>`,
+                opts: ['Háromszög', 'Négyzet', 'Általános négyszög (nincs derékszöge)', 'Téglalap'],
+                ans: 2
+            }
+        ];
+        let spotIdx = 0, spotLock = false;
+        function renderSpot() {
+            spotLock = false;
+            const item = SPOT_ITEMS[spotIdx];
+            document.getElementById('spotSvg').innerHTML = item.svg;
+            document.getElementById('spotFb').classList.add('hidden');
+            document.getElementById('spotNextBtn').classList.add('hidden');
+            const box = document.getElementById('spotOpts');
+            box.innerHTML = '';
+            item.opts.forEach((o, i) => {
+                const b = document.createElement('button');
+                b.textContent = o;
+                b.className = 'bouncy-btn p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-indigo-50 font-extrabold text-sm';
+                b.onclick = () => {
+                    if (spotLock) return;
+                    const fb = document.getElementById('spotFb');
+                    fb.classList.remove('hidden');
+                    if (i === item.ans) {
+                        spotLock = true;
+                        b.className = 'p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-black text-sm text-emerald-900';
+                        fb.className = 'rounded-2xl p-3 font-extrabold text-sm mb-3 bg-emerald-100 text-emerald-900';
+                        fb.textContent = '✅ Szuper! (+1 ⭐)';
+                        addStar();
+                        document.getElementById('spotNextBtn').classList.remove('hidden');
+                    } else {
+                        b.className = 'p-3.5 rounded-2xl border-2 border-rose-400 bg-rose-50 font-bold text-sm text-rose-900';
+                        fb.className = 'rounded-2xl p-3 font-extrabold text-sm mb-3 bg-rose-100 text-rose-900';
+                        fb.textContent = '❌ Nézd meg figyelmesebben, próbáld újra!';
+                    }
+                };
+                box.appendChild(b);
+            });
+        }
+        function nextSpot() { spotIdx = (spotIdx + 1) % SPOT_ITEMS.length; renderSpot(); }
+
+        // 3. FÜL: Igaz vagy Hamis?
+        const TF_ITEMS = [
+            { s: 'Minden négyzet egyben téglalap is.', ans: true, exp: 'Igaz! A négyzetnek 4 derékszöge van és a szemközti oldalai egyenlők, tehát teljesíti a téglalap összes szabályát!' },
+            { s: 'Minden téglalap egyben négyzet is.', ans: false, exp: 'Hamis! Egy hosszúkás téglalapnak két rövidebb és két hosszabb oldala van, a négyzetnek viszont MIND a 4 oldala egyenlő!' },
+            { s: 'A párhuzamos egyenesek egy pontban metszik egymást.', ans: false, exp: 'Hamis! A párhuzamos egyenesek sosem találkoznak.' },
+            { s: 'A merőleges egyenesek derékszöget (90°) zárnak be egymással.', ans: true, exp: 'Igaz! Pontosan ez a merőlegesség lényege.' },
+            { s: 'A háromszögnek 3 csúcsa, 3 oldala és 3 szöge van.', ans: true, exp: 'Igaz!' },
+            { s: 'Minden négyszögnek csak derékszöge lehet.', ans: false, exp: 'Hamis! Például egy ferde trapéznak vagy rombusznak nincsenek derékszögei, mégis négyszög.' }
+        ];
+        let tfIdx = 0, tfLock = false;
+        function renderTF() {
+            tfLock = false;
+            document.getElementById('tfStatement').textContent = TF_ITEMS[tfIdx].s;
+            document.getElementById('tfFb').classList.add('hidden');
+            document.getElementById('tfNextBtn').classList.add('hidden');
+        }
+        function answerTF(choice) {
+            if (tfLock) return;
+            tfLock = true;
+            const item = TF_ITEMS[tfIdx];
+            const fb = document.getElementById('tfFb');
+            fb.classList.remove('hidden');
+            if (choice === item.ans) {
+                fb.className = 'rounded-2xl p-4 font-extrabold text-sm mb-4 bg-emerald-100 text-emerald-900';
+                fb.textContent = `✅ Helyes! (+1 ⭐) ${item.exp}`;
+                addStar();
+            } else {
+                fb.className = 'rounded-2xl p-4 font-extrabold text-sm mb-4 bg-rose-100 text-rose-900';
+                fb.textContent = `❌ Sajnos nem! ${item.exp}`;
+            }
+            document.getElementById('tfNextBtn').classList.remove('hidden');
+        }
+        function nextTF() { tfIdx = (tfIdx + 1) % TF_ITEMS.length; renderTF(); }
+
+        // 4. FÜL: 12 kérdéses Kvíz
+        const QUIZ = [
+            { q: 'Hogyan nevezzük azt a két egyenest, amelyek sosem találkoznak?', opts: ['Merőleges egyenesek', 'Párhuzamos egyenesek', 'Metsző egyenesek'], ans: 1 },
+            { q: 'Mekkora szöget zárnak be egymással a merőleges egyenesek?', opts: ['Derékszöget (90°)', 'Lapos szöget', 'Kicsi hegyesszöget'], ans: 0 },
+            { q: 'Milyen jel mutatja a rajzokon a derékszöget?', opts: ['Kis négyzet vagy ponttal jelölt ív a sarokban', 'Egy nyíl', 'Egy X jel'], ans: 0 },
+            { q: 'Hány csúcsa és hány oldala van a háromszögnek?', opts: ['4 csúcsa és 4 oldala', '3 csúcsa és 3 oldala', '3 csúcsa és 4 oldala'], ans: 1 },
+            { q: 'Melyik állítás igaz a NÉGYZETRE?', opts: ['Csak a szemközti oldalai egyenlők', 'Mind a 4 oldala egyenlő, és mind a 4 szöge derékszög', 'Nincsenek derékszögei'], ans: 1 },
+            { q: 'Melyik állítás igaz a TÉGLALAPRA?', opts: ['4 derékszöge van, és szemközti oldalai egyenlők és párhuzamosak', 'Csak 3 oldala van', 'Minden oldala kötelezően egyforma'], ans: 0 },
+            { q: 'Mi a közös a vonatsínekben?', opts: ['Merőlegesek egymásra', 'Párhuzamosak egymással', 'Háromszöget alkotnak'], ans: 1 },
+            { q: 'Melyik síkidom a „szuper-téglalap”, ami minden oldalán egyenlő?', opts: ['A négyzet', 'A háromszög', 'A kör'], ans: 0 },
+            { q: 'Ha egy négyzetet elforgatunk úgy, hogy a csúcsán álljon, mi lesz belőle?', opts: ['Háromszög', 'Továbbra is négyzet marad!', 'Kör'], ans: 1 },
+            { q: 'Mire figyelj, amikor egy füzetlap sarkát nézed?', opts: ['Ott egy derékszög és két merőleges él található', 'Ott párhuzamos vonalak metszik egymást', 'Az egy háromszög'], ans: 0 },
+            { q: 'Igaz-e, hogy minden négyzet négyszög?', opts: ['Nem, mert a négyzetnek 5 oldala van', 'Igen, mert 4 oldala és 4 csúcsa van', 'Csak néha'], ans: 1 },
+            { q: 'Hány derékszöge van egy téglalapnak?', opts: ['2', '4', '1'], ans: 1 }
+        ];
+        let qIdx = 0, qScore = 0, qLock = false;
+        function renderQuiz() {
+            document.getElementById('quizProgress').textContent = `${Math.min(qIdx + 1, QUIZ.length)} / ${QUIZ.length}`;
+            document.getElementById('quizScore').textContent = `Pont: ${qScore}`;
+            const body = document.getElementById('quizBody');
+            if (qIdx >= QUIZ.length) {
+                body.innerHTML = `<div class="text-center py-6"><div class="text-5xl mb-3">🏆</div><div class="text-2xl font-black mb-2">Geometria Kvíz kész!</div><p class="font-bold text-slate-600 mb-4">${QUIZ.length} kérdésből ${qScore} lett helyes!</p><button onclick="qIdx=0;qScore=0;renderQuiz()" class="bouncy-btn px-6 py-3 rounded-2xl bg-indigo-600 text-white font-black">🔄 Újra</button></div>`;
+                return;
+            }
+            qLock = false;
+            const item = QUIZ[qIdx];
+            body.innerHTML = `<h3 class="text-lg sm:text-xl font-black text-slate-800 mb-4">${item.q}</h3><div class="space-y-2.5" id="qOpts"></div><div id="qNextWrap" class="hidden mt-4 text-right"><button onclick="qIdx++;renderQuiz()" class="bouncy-btn px-5 py-2.5 rounded-2xl bg-indigo-600 text-white font-black text-sm">Következő ➡️</button></div>`;
+            const opts = document.getElementById('qOpts');
+            item.opts.forEach((o, i) => {
+                const b = document.createElement('button');
+                b.textContent = o;
+                b.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-indigo-50 font-extrabold text-sm';
+                b.onclick = () => {
+                    if (qLock) return;
+                    qLock = true;
+                    if (i === item.ans) {
+                        qScore++;
+                        b.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-black text-sm text-emerald-900';
+                        addStar();
+                    } else {
+                        b.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-rose-400 bg-rose-50 font-bold text-sm text-rose-900';
+                        opts.children[item.ans].className = 'w-full text-left p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-black text-sm text-emerald-900';
+                    }
+                    document.getElementById('quizScore').textContent = `Pont: ${qScore}`;
+                    document.getElementById('qNextWrap').classList.remove('hidden');
+                };
+                opts.appendChild(b);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            refreshStars();
+            selectConcept(0);
+            renderSpot();
+            renderTF();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>

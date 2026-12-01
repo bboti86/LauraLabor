@@ -125,6 +125,13 @@
                         <span class="icon">👉</span>
                     </span>
                 </a>
+                <a href="./geometria.html" class="app-btn" data-lesson-id="geometria">
+                    <span>📐 Geometria alapjai (vonalak és síkidomok)</span>
+                    <span class="app-btn-right">
+                        <span class="lesson-star-badge empty" id="badge-geometria">⭐ 0</span>
+                        <span class="icon">👉</span>
+                    </span>
+                </a>
             </div>
         </div>
 
@@ -520,7 +527,8 @@
                     { id: 'maradekos', label: '🧺 Maradékos osztás gyakorló' },
                     { id: 'ketjegyu', label: '🧮 Kétjegyű összeadás és kivonás' },
                     { id: 'muveletisorrend', label: '🪜 Műveleti sorrend varázslétra' },
-                    { id: 'szoveges', label: '🧩 Matekos szöveges feladatok' }
+                    { id: 'szoveges', label: '🧩 Matekos szöveges feladatok' },
+                    { id: 'geometria', label: '📐 Geometria alapjai' }
                 ]
             },
             {
@@ -590,7 +598,7 @@
             }
 
             // Lecke-jelvények és láthatóság frissítése
-            const lessonIds = ['szorzas', 'maradekos', 'ketjegyu', 'muveletisorrend', 'szoveges', 'szovegertes', 'pcreszek', 'billentyuzet', 'eger', 'windows', 'szilard', 'vizlabor', 'legnemu', 'suruseg', 'vizkorforgas', 'angol_szinek', 'angol_szamok', 'angol_iskola', 'enek_ritmus'];
+            const lessonIds = ['szorzas', 'maradekos', 'ketjegyu', 'muveletisorrend', 'szoveges', 'geometria', 'szovegertes', 'pcreszek', 'billentyuzet', 'eger', 'windows', 'szilard', 'vizlabor', 'legnemu', 'suruseg', 'vizkorforgas', 'angol_szinek', 'angol_szamok', 'angol_iskola', 'enek_ritmus'];
             let activeModules = (felmeroStats.tested > 0 && !hiddenSet.has('felmero')) ? 1 : 0;
 
             lessonIds.forEach(id => {
@@ -638,7 +646,7 @@
             document.getElementById('summaryActiveModules').textContent = `${activeModules} / ${visibleLessonsCount}`;
 
             // Kategória összesítők
-            const mathStars = LauraApp.getStars('szorzas') + LauraApp.getStars('felmero') + LauraApp.getStars('maradekos') + LauraApp.getStars('ketjegyu') + LauraApp.getStars('muveletisorrend') + LauraApp.getStars('szoveges');
+            const mathStars = LauraApp.getStars('szorzas') + LauraApp.getStars('felmero') + LauraApp.getStars('maradekos') + LauraApp.getStars('ketjegyu') + LauraApp.getStars('muveletisorrend') + LauraApp.getStars('szoveges') + LauraApp.getStars('geometria');
             const readingStars = LauraApp.getStars('szovegertes');
             const englishStars = LauraApp.getStars('angol_szinek') + LauraApp.getStars('angol_szamok') + LauraApp.getStars('angol_iskola');
             const digiStars = LauraApp.getStars('pcreszek') + LauraApp.getStars('billentyuzet') + LauraApp.getStars('eger') + LauraApp.getStars('windows');

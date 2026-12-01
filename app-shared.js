@@ -37,7 +37,8 @@
         'muveletisorrend',
         'eger',
         'windows',
-        'enek_ritmus'
+        'enek_ritmus',
+        'geometria'
     ];
 
     function generateRandomCloudCode() {
@@ -80,7 +81,8 @@
                 muveletisorrend: 0,
                 eger: 0,
                 windows: 0,
-                enek_ritmus: 0
+                enek_ritmus: 0,
+                geometria: 0
             },
             hiddenLessons: [],
             hiddenLessonsUpdatedAt: 0,
