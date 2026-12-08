@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍎 Új angol szavak – Apple, Umbrella, Whiteboard, Classroom, Old, New</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <script src="./vendor/tailwindcss.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <script src="./vendor/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app-shared.js"></script>
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            min-height: 100vh;
+            color: #1e293b;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 14px 34px -10px rgba(15, 23, 42, 0.12);
+        }
+        .bouncy-btn {
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+        }
+        .bouncy-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+        .bouncy-btn:active:not(:disabled) {
+            transform: translateY(1px) scale(0.97);
+        }
+    </style>
+</head>
+<body class="pb-16">
+
+    <!-- FELSŐ FEJLÉC -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-rose-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="./index.html" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm px-3 py-2 rounded-2xl transition shadow-sm">
+                    <span>⬅️</span>
+                    <span>Főoldal</span>
+                </a>
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-orange-500 text-white flex items-center justify-center text-2xl shadow-md shrink-0">
+                        🍎
+                    </div>
+                    <div>
+                        <h1 class="text-sm sm:text-xl font-black text-slate-800 leading-tight">
+                            Új angol szavak – Apple, Umbrella, Classroom...
+                        </h1>
+                        <p class="text-[11px] sm:text-xs font-bold text-rose-700 hidden sm:block">
+                            🇬🇧 Angol 3. osztály • Apple, Umbrella, Whiteboard, Classroom, Old &amp; New
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="toggleSound()" id="soundToggleBtn" class="p-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-base transition" title="Hang és angol kiejtés be/ki">
+                    🔊
+                </button>
+                <div class="flex items-center gap-1.5 bg-amber-50 border-2 border-amber-300 px-3.5 py-1 rounded-2xl shadow-sm">
+                    <span class="text-lg">⭐</span>
+                    <span id="starCount" class="font-black text-amber-800 text-base">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 4 FŐ FÜL -->
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 mt-4">
+        <div class="bg-white/85 backdrop-blur p-1.5 rounded-3xl shadow-sm border border-rose-100 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <button onclick="switchTab('cards')" id="tab-btn-cards" class="py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 bg-rose-600 text-white shadow">
+                <span>🍎</span> <span>1. Szókártyák</span>
+            </button>
+            <button onclick="switchTab('practice')" id="tab-btn-practice" class="py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-rose-50">
+                <span>🎯</span> <span>2. Gyakorló Játékok</span>
+            </button>
+            <button onclick="switchTab('spell')" id="tab-btn-spell" class="py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-rose-50">
+                <span>🔤</span> <span>3. Betűkirakó</span>
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-rose-50">
+                <span>🏆</span> <span>4. Kvíz (12)</span>
+            </button>
+        </div>
+    </div>
+
+    <main class="max-w-5xl mx-auto px-3 sm:px-6 mt-5 space-y-6">
+
+        <!-- =============================================================== -->
+        <!-- 1. FÜL: BESZÉLŐ SZÓKÁRTYÁK + ELLENTÉTEK + A/AN SZABÁLY          -->
+        <!-- =============================================================== -->
+        <section id="view-cards" class="space-y-6">
+            <div class="glass-panel rounded-3xl p-4 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="inline-block bg-rose-100 text-rose-800 font-black text-xs px-3 py-1 rounded-full mb-1">
+                            🔊 Kattints a kártyákra a kiejtéshez! (+1 ⭐ minden új szóra!)
+                        </span>
+                        <h2 class="text-lg sm:text-2xl font-black text-slate-800">
+                            A 6 új angol szó (New Words)
+                        </h2>
+                    </div>
+                    <span id="heardProgressBadge" class="bg-amber-100 text-amber-900 border border-amber-300 font-black text-xs px-3 py-1.5 rounded-full">
+                        Meghallgatva: 0 / 6
+                    </span>
+                </div>
+
+                <!-- 6 szókártya rácsa -->
+                <div id="wordCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+            </div>
+
+            <!-- Ellentétek + A / AN szabály -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="glass-panel rounded-3xl p-4 sm:p-5">
+                    <h3 class="text-base sm:text-lg font-black text-slate-800 mb-2 flex items-center gap-2">
+                        <span>🔄</span> <span>Ellentétpár: <strong>old</strong> ↔ <strong>new</strong></span>
+                    </h3>
+                    <p class="text-xs sm:text-sm font-bold text-slate-600 mb-3">
+                        Kattints a példamondatokra és hallgasd meg a különbséget!
+                    </p>
+                    <div class="space-y-2 text-xs sm:text-sm">
+                        <div onclick="speakEnglish('It is an old umbrella.')" class="p-3 rounded-2xl bg-amber-50 border border-amber-200 cursor-pointer hover:bg-amber-100 transition flex items-center justify-between">
+                            <div>
+                                <div class="font-black text-amber-950">☂️ It is an <u>old</u> umbrella.</div>
+                                <div class="font-bold text-slate-600 text-xs">Ez egy régi esernyő.</div>
+                            </div>
+                            <span>🔊</span>
+                        </div>
+                        <div onclick="speakEnglish('It is a new umbrella.')" class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 cursor-pointer hover:bg-emerald-100 transition flex items-center justify-between">
+                            <div>
+                                <div class="font-black text-emerald-950">✨☂️ It is a <u>new</u> umbrella.</div>
+                                <div class="font-bold text-slate-600 text-xs">Ez egy új esernyő.</div>
+                            </div>
+                            <span>🔊</span>
+                        </div>
+                        <div onclick="speakEnglish('Our classroom has a new whiteboard.')" class="p-3 rounded-2xl bg-sky-50 border border-sky-200 cursor-pointer hover:bg-sky-100 transition flex items-center justify-between">
+                            <div>
+                                <div class="font-black text-sky-950">🏫 Our classroom has a new whiteboard.</div>
+                                <div class="font-bold text-slate-600 text-xs">Az osztálytermünkben új fehér tábla van.</div>
+                            </div>
+                            <span>🔊</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-3xl p-4 sm:p-5">
+                    <h3 class="text-base sm:text-lg font-black text-slate-800 mb-2 flex items-center gap-2">
+                        <span>💡</span> <span>Mikor mondunk <strong>„a”</strong> és mikor <strong>„an”</strong> szócskát?</span>
+                    </h3>
+                    <p class="text-xs sm:text-sm font-bold text-slate-600 mb-3">
+                        Figyeld a közvetlenül utána álló szó kezdőbetűjét!
+                    </p>
+                    <div class="space-y-2 text-xs sm:text-sm font-bold">
+                        <div class="p-3 rounded-2xl bg-amber-50 border-2 border-amber-300">
+                            <div class="font-black text-amber-950">🟧 „an” – magánhangzóval (a, e, i, o, u) kezdődő szó előtt:</div>
+                            <div class="text-slate-700 mt-1">
+                                • <strong>an</strong> <u>a</u>pple (egy alma)<br>
+                                • <strong>an</strong> <u>u</u>mbrella (egy esernyő)<br>
+                                • <strong>an</strong> <u>o</u>ld classroom (egy régi osztályterem)
+                            </div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-sky-50 border-2 border-sky-200">
+                            <div class="font-black text-sky-900">🟦 „a” – mássalhangzóval kezdődő szó előtt:</div>
+                            <div class="text-slate-700 mt-1">
+                                • <strong>a</strong> <u>w</u>hiteboard (egy fehér tábla)<br>
+                                • <strong>a</strong> <u>c</u>lassroom (egy osztályterem)<br>
+                                • <strong>a</strong> <u>n</u>ew apple / <strong>a</strong> <u>n</u>ew umbrella (egy új ...)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 2. FÜL: GYAKORLÓ JÁTÉKOK (HALLÁS UTÁNI + A/AN & OLD/NEW)        -->
+        <!-- =============================================================== -->
+        <section id="view-practice" class="hidden space-y-6">
+
+            <!-- 1. Játék: Hallgasd és válaszd ki! -->
+            <div class="glass-panel rounded-3xl p-4 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <span class="inline-block bg-rose-100 text-rose-900 font-black text-xs px-3 py-1 rounded-full mb-1">
+                            🎧 1. Játék: Találd meg a szót! (6 kör)
+                        </span>
+                        <h2 class="text-base sm:text-xl font-black text-slate-800">
+                            Olvasd el vagy hallgasd meg az angol szót, és kattints a megfelelő képre!
+                        </h2>
+                    </div>
+                    <button onclick="speakCurrentFindTarget()" class="bouncy-btn px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow">
+                        🔊 Hallgasd meg
+                    </button>
+                </div>
+
+                <div class="bg-gradient-to-r from-rose-50 via-amber-50 to-sky-50 border-2 border-rose-200 rounded-2xl p-4 text-center mb-4">
+                    <div id="findCounter" class="text-xs font-extrabold text-rose-800 uppercase">1 / 6. feladat</div>
+                    <div id="findTargetWord" class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">APPLE</div>
+                    <div class="text-xs font-bold text-slate-500 mt-0.5">Kattints a helyes kártyára lent!</div>
+                </div>
+
+                <div id="findGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-3"></div>
+                <div id="findFeedback" class="hidden p-3 rounded-2xl text-center font-black text-xs sm:text-sm mb-2"></div>
+                <div class="text-right">
+                    <button onclick="nextFindRound()" id="findNextBtn" class="hidden bouncy-btn px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs sm:text-sm shadow">
+                        Következő ➡️
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Játék: „a” vagy „an”? (és old / new) -->
+            <div class="glass-panel rounded-3xl p-4 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <span class="inline-block bg-amber-100 text-amber-900 font-black text-xs px-3 py-1 rounded-full mb-1">
+                            🧩 2. Játék: „a” vagy „an”? (8 feladat)
+                        </span>
+                        <h3 class="text-base sm:text-xl font-black text-slate-800">
+                            Melyik névelő illik elé: <strong>a</strong> vagy <strong>an</strong>?
+                        </h3>
+                    </div>
+                    <span id="artCounter" class="text-xs font-black bg-amber-100 text-amber-900 px-3 py-1.5 rounded-xl">
+                        1 / 8
+                    </span>
+                </div>
+
+                <div class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-4 text-center mb-4">
+                    <div id="artEmoji" class="text-4xl mb-1">🍎</div>
+                    <div class="text-xl sm:text-2xl font-black text-slate-900">
+                        <span class="text-rose-600 underline">___</span> <span id="artWord">apple</span>
+                    </div>
+                    <div id="artHu" class="text-xs font-bold text-slate-500 mt-1">(egy alma)</div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto mb-3">
+                    <button onclick="checkArticle('a')" id="artBtnA" class="bouncy-btn py-3.5 px-4 rounded-2xl bg-sky-100 hover:bg-sky-200 border-2 border-sky-300 font-black text-xl text-sky-950">
+                        a
+                    </button>
+                    <button onclick="checkArticle('an')" id="artBtnAn" class="bouncy-btn py-3.5 px-4 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 font-black text-xl text-amber-950">
+                        an
+                    </button>
+                </div>
+                <div id="artFeedback" class="hidden p-3 rounded-2xl text-center font-black text-xs sm:text-sm mb-2"></div>
+                <div class="text-right">
+                    <button onclick="nextArticle()" id="artNextBtn" class="hidden bouncy-btn px-5 py-2.5 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-black text-xs sm:text-sm shadow">
+                        Következő ➡️
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 3. FÜL: BETŰKIRAKÓ (MIND A 6 SZÓ!)                              -->
+        <!-- =============================================================== -->
+        <section id="view-spell" class="hidden space-y-6">
+            <div class="glass-panel rounded-3xl p-4 sm:p-6 max-w-2xl mx-auto">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <span class="inline-block bg-indigo-100 text-indigo-800 font-black text-xs px-3 py-1 rounded-full mb-1">
+                            🔤 Hogy írjuk angolul? (6 / 6 szó)
+                        </span>
+                        <h2 class="text-base sm:text-xl font-black text-slate-800">
+                            Rakd ki a szó angol nevét a betűkből!
+                        </h2>
+                    </div>
+                    <button onclick="speakCurrentSpellWord()" class="bouncy-btn px-3 py-1.5 rounded-xl bg-rose-600 text-white font-black text-xs shadow">
+                        🔊 Kiejtés
+                    </button>
+                </div>
+
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 text-center mb-4">
+                    <div id="spellProgress" class="text-xs font-black text-indigo-700 mb-1">1 / 6. szó</div>
+                    <div id="spellIcon" class="text-5xl mb-1">🍎</div>
+                    <div id="spellHu" class="text-xl sm:text-2xl font-black text-slate-800">alma</div>
+                    <div id="spellPron" class="text-xs font-bold text-rose-700 mt-0.5">Kiejtés: [epöl]</div>
+                </div>
+
+                <div id="spellSlots" class="flex flex-wrap justify-center gap-1.5 sm:gap-2 min-h-[50px] mb-4"></div>
+                <div id="spellPool" class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-4"></div>
+
+                <div class="flex justify-center gap-2">
+                    <button onclick="clearSpellWord()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs">
+                        🔙 Újrakezdés
+                    </button>
+                    <button onclick="nextSpellWord()" class="px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-extrabold text-xs">
+                        ⏭️ Másik szó
+                    </button>
+                </div>
+                <div id="spellFeedback" class="hidden mt-3 p-3 rounded-2xl text-center font-black text-xs sm:text-sm"></div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 4. FÜL: 12-KÉRDÉSES KVÍZ                                         -->
+        <!-- =============================================================== -->
+        <section id="view-quiz" class="hidden max-w-2xl mx-auto">
+            <div class="glass-panel rounded-3xl p-5 sm:p-7" id="quizContainer"></div>
+        </section>
+
+    </main>
+
+    <script>
+        const LESSON_KEY = 'angol_szavak';
+        let stars = 0;
+        let soundEnabled = true;
+        let sharedAudioCtx = null;
+
+        function getAudioCtx() {
+            if (!sharedAudioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) sharedAudioCtx = new AudioCtx();
+            }
+            if (sharedAudioCtx && (sharedAudioCtx.state === 'suspended' || sharedAudioCtx.state === 'interrupted')) {
+                sharedAudioCtx.resume();
+            }
+            return sharedAudioCtx;
+        }
+
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                if (type === 'click') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(580, now);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.07);
+                } else if (type === 'win') {
+                    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.065);
+                        gain.gain.setValueAtTime(0.14, now + i * 0.065);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.22);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + i * 0.065);
+                        osc.stop(now + i * 0.065 + 0.24);
+                    });
+                } else if (type === 'error') {
+                    [240, 190].forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.13);
+                        gain.gain.setValueAtTime(0.1, now + i * 0.13);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.13 + 0.22);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + i * 0.13);
+                        osc.stop(now + i * 0.13 + 0.24);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function speakEnglish(text) {
+            playTone('click');
+            if (!soundEnabled) return;
+            if (window.LauraApp && typeof LauraApp.speak === 'function') {
+                LauraApp.speak(text, 'en-GB');
+                return;
+            }
+            if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
+                window.AndroidTTS.speak(String(text), 'en-GB');
+                return;
+            }
+            if (!('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'en-GB';
+                utter.rate = 0.86;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        function refreshStars() {
+            stars = window.LauraApp ? LauraApp.getStars(LESSON_KEY) : stars;
+            const el = document.getElementById('starCount');
+            if (el) el.textContent = stars;
+        }
+
+        function addStars(amount) {
+            stars = window.LauraApp ? LauraApp.addStars(LESSON_KEY, amount) : (stars + amount);
+            const el = document.getElementById('starCount');
+            if (el) el.textContent = stars;
+            playTone('win');
+        }
+
+        function switchTab(tab) {
+            playTone('click');
+            ['cards', 'practice', 'spell', 'quiz'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tab) {
+                    btn.className = 'py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 bg-rose-600 text-white shadow';
+                } else {
+                    btn.className = 'py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-rose-50';
+                }
+            });
+        }
+
+        // =====================================================
+        // A 6 GYAKORLANDÓ ANGOL SZÓ
+        // =====================================================
+        const WORDS = [
+            {
+                en: 'apple',
+                pron: '[epöl]',
+                hu: 'alma',
+                icon: '🍎',
+                article: 'an',
+                exampleEn: 'It is a red apple.',
+                exampleHu: 'Ez egy piros alma.',
+                note: 'Magánhangzóval kezdődik → an apple'
+            },
+            {
+                en: 'umbrella',
+                pron: '[ambrelö]',
+                hu: 'esernyő',
+                icon: '☂️',
+                article: 'an',
+                exampleEn: 'Open your umbrella!',
+                exampleHu: 'Nyisd ki az esernyődet!',
+                note: 'Magánhangzóval kezdődik → an umbrella'
+            },
+            {
+                en: 'whiteboard',
+                pron: '[vájtbórd]',
+                hu: 'fehér tábla',
+                icon: '📋',
+                article: 'a',
+                exampleEn: 'Look at the whiteboard!',
+                exampleHu: 'Nézz a fehér táblára!',
+                note: 'white (fehér) + board (tábla) = whiteboard'
+            },
+            {
+                en: 'classroom',
+                pron: '[klászrum]',
+                hu: 'osztályterem',
+                icon: '🏫',
+                article: 'a',
+                exampleEn: 'This is our classroom.',
+                exampleHu: 'Ez a mi osztálytermünk.',
+                note: 'class (osztály) + room (szoba/terem) = classroom'
+            },
+            {
+                en: 'old',
+                pron: '[óld]',
+                hu: 'régi / öreg',
+                icon: '🕰️',
+                article: 'an',
+                exampleEn: 'It is an old book.',
+                exampleHu: 'Ez egy régi könyv.',
+                note: 'Ellentéte: new (új) • an old ...'
+            },
+            {
+                en: 'new',
+                pron: '[njú]',
+                hu: 'új',
+                icon: '✨',
+                article: 'a',
+                exampleEn: 'I have a new pen.',
+                exampleHu: 'Van egy új tollam.',
+                note: 'Ellentéte: old (régi) • a new ...'
+            }
+        ];
+
+        const heardWords = new Set();
+
+        function renderWordCards() {
+            const grid = document.getElementById('wordCardsGrid');
+            grid.innerHTML = WORDS.map((w, idx) => {
+                const seen = heardWords.has(w.en);
+                return `
+                    <div onclick="onWordCardClick(${idx})" class="bouncy-btn cursor-pointer rounded-3xl p-4 bg-white border-2 ${seen ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} hover:border-rose-400 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-4xl">${w.icon}</span>
+                                <span class="px-2.5 py-1 rounded-xl ${seen ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-50 text-rose-800'} font-black text-xs">
+                                    ${seen ? '✅ Meghallgatva' : '🔊 Hallgasd'}
+                                </span>
+                            </div>
+                            <div class="text-xl font-black text-slate-900 capitalize">${w.en}</div>
+                            <div class="text-xs font-extrabold text-rose-700">${w.pron}</div>
+                            <div class="text-base font-black text-indigo-800 mt-0.5">${w.hu}</div>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-slate-100 space-y-1">
+                            <div class="text-xs font-black text-slate-700">„${w.exampleEn}”</div>
+                            <div class="text-[11px] font-bold text-slate-500">${w.exampleHu}</div>
+                            <div class="text-[11px] font-extrabold text-amber-800 bg-amber-50 px-2 py-1 rounded-lg inline-block mt-1">${w.note}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('heardProgressBadge').textContent = `Meghallgatva: ${heardWords.size} / ${WORDS.length}`;
+        }
+
+        function onWordCardClick(idx) {
+            const w = WORDS[idx];
+            speakEnglish(`${w.en}. ${w.exampleEn}`);
+            if (!heardWords.has(w.en)) {
+                heardWords.add(w.en);
+                addStars(1);
+                if (heardWords.size === WORDS.length && typeof confetti === 'function') {
+                    confetti({ particleCount: 55, spread: 65, origin: { y: 0.65 } });
+                }
+                renderWordCards();
+            }
+        }
+
+        // =====================================================
+        // 2. FÜL: 1. JÁTÉK (TALÁLD MEG A SZÓT!)
+        // =====================================================
+        let findIdx = 0;
+        let findLocked = false;
+
+        function renderFindRound() {
+            findLocked = false;
+            const target = WORDS[findIdx];
+            document.getElementById('findCounter').textContent = `${findIdx + 1} / ${WORDS.length}. feladat`;
+            document.getElementById('findTargetWord').textContent = target.en.toUpperCase();
+            document.getElementById('findFeedback').classList.add('hidden');
+            document.getElementById('findNextBtn').classList.add('hidden');
+
+            document.getElementById('findGrid').innerHTML = WORDS.map(w => `
+                <button onclick="checkFindChoice('${w.en}')" class="find-choice-btn bouncy-btn p-3.5 rounded-2xl bg-white hover:bg-rose-50 border-2 border-slate-200 hover:border-rose-300 flex flex-col items-center gap-1 shadow-sm">
+                    <span class="text-3xl sm:text-4xl">${w.icon}</span>
+                    <span class="text-sm font-black text-slate-800">${w.hu}</span>
+                </button>
+            `).join('');
+        }
+
+        function speakCurrentFindTarget() {
+            speakEnglish(WORDS[findIdx].en);
+        }
+
+        function checkFindChoice(chosenEn) {
+            if (findLocked) return;
+            const target = WORDS[findIdx];
+            const fb = document.getElementById('findFeedback');
+            fb.classList.remove('hidden');
+            if (chosenEn === target.en) {
+                findLocked = true;
+                document.querySelectorAll('.find-choice-btn').forEach(b => { b.disabled = true; });
+                speakEnglish(`${target.en}! Well done!`);
+                addStars(1);
+                fb.className = 'p-3 rounded-2xl text-center font-black text-xs sm:text-sm mb-2 bg-emerald-100 text-emerald-950 border-2 border-emerald-300';
+                fb.textContent = `✅ Szuper! (+1 ⭐) ${target.icon} ${target.en} = ${target.hu}!`;
+                document.getElementById('findNextBtn').classList.remove('hidden');
+            } else {
+                playTone('error');
+                fb.className = 'p-3 rounded-2xl text-center font-black text-xs sm:text-sm mb-2 bg-rose-100 text-rose-950 border-2 border-rose-300';
+                fb.textContent = `❌ Nem ez volt! Keresd meg: "${target.en.toUpperCase()}"!`;
+            }
+        }
+
+        function nextFindRound() {
+            playTone('click');
+            findIdx = (findIdx + 1) % WORDS.length;
+            renderFindRound();
+        }
+
+        // =====================================================
+        // 2. FÜL: 2. JÁTÉK („A” VAGY „AN”?)
+        // =====================================================
+        const ARTICLE_TASKS = [
+            { emoji: '🍎', word: 'apple', hu: 'egy alma', ans: 'an', explain: 'Az „apple” magánhangzóval (a) kezdődik → an apple!' },
+            { emoji: '☂️', word: 'umbrella', hu: 'egy esernyő', ans: 'an', explain: 'Az „umbrella” magánhangzóval (u) kezdődik → an umbrella!' },
+            { emoji: '📋', word: 'whiteboard', hu: 'egy fehér tábla', ans: 'a', explain: 'A „whiteboard” mássalhangzóval (w) kezdődik → a whiteboard!' },
+            { emoji: '🏫', word: 'classroom', hu: 'egy osztályterem', ans: 'a', explain: 'A „classroom” mássalhangzóval (c) kezdődik → a classroom!' },
+            { emoji: '🕰️', word: 'old umbrella', hu: 'egy régi esernyő', ans: 'an', explain: 'Az „old” magánhangzóval (o) kezdődik → an old umbrella!' },
+            { emoji: '✨', word: 'new whiteboard', hu: 'egy új fehér tábla', ans: 'a', explain: 'A „new” mássalhangzóval (n) kezdődik → a new whiteboard!' },
+            { emoji: '🏫', word: 'old classroom', hu: 'egy régi osztályterem', ans: 'an', explain: 'Az „old” magánhangzóval (o) kezdődik → an old classroom!' },
+            { emoji: '🍎', word: 'new apple', hu: 'egy friss, új alma', ans: 'a', explain: 'A „new” mássalhangzóval (n) kezdődik → a new apple!' }
+        ];
+        let artIdx = 0;
+        let artLocked = false;
+
+        function renderArticle() {
+            artLocked = false;
+            const t = ARTICLE_TASKS[artIdx];
+            document.getElementById('artCounter').textContent = `${artIdx + 1} / ${ARTICLE_TASKS.length}`;
+            document.getElementById('artEmoji').textContent = t.emoji;
+            document.getElementById('artWord').textContent = t.word;
+            document.getElementById('artHu').textContent = `(${t.hu})`;
+            document.getElementById('artFeedback').classList.add('hidden');
+            document.getElementById('artNextBtn').classList.add('hidden');
+            document.getElementById('artBtnA').disabled = false;
+            document.getElementById('artBtnAn').disabled = false;
+        }
+
+        function checkArticle(choice) {
+            if (artLocked) return;
+            const t = ARTICLE_TASKS[artIdx];
+            const fb = document.getElementById('artFeedback');
+            fb.classList.remove('hidden');
+            if (choice === t.ans) {
+                artLocked = true;
+                document.getElementById('artBtnA').disabled = true;
+                document.getElementById('artBtnAn').disabled = true;
+                speakEnglish(`${t.ans} ${t.word}`);
+                addStars(1);
+                fb.className = 'p-3 rounded-2xl text-center font-black text-xs sm:text-sm mb-2 bg-emerald-100 text-emerald-950 border-2 border-emerald-300';
+                fb.textContent = `✅ Ügyes! (+1 ⭐) ${t.ans} ${t.word} – ${t.explain}`;
+                document.getElementById('artNextBtn').classList.remove('hidden');
+            } else {
+                playTone('error');
+                fb.className = 'p-3 rounded-2xl text-center font-black text-xs sm:text-sm mb-2 bg-rose-100 text-rose-950 border-2 border-rose-300';
+                fb.textContent = '❌ Nézd meg a legelső betűt a vonal után: magánhangzó (a, e, i, o, u) vagy mássalhangzó?';
+            }
+        }
+
+        function nextArticle() {
+            playTone('click');
+            artIdx = (artIdx + 1) % ARTICLE_TASKS.length;
+            renderArticle();
+        }
+
+        // =====================================================
+        // 3. FÜL: BETŰKIRAKÓ (MIND A 6 SZÓ)
+        // =====================================================
+        let spellIdx = 0;
+        let spellTyped = [];
+        let spellLetters = [];
+        let spellLocked = false;
+
+        function initSpellWord() {
+            spellLocked = false;
+            const w = WORDS[spellIdx];
+            spellTyped = [];
+            spellLetters = w.en.toUpperCase().split('').map((ch, i) => ({ ch, id: i, used: false }));
+            for (let i = spellLetters.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [spellLetters[i], spellLetters[j]] = [spellLetters[j], spellLetters[i]];
+            }
+            document.getElementById('spellProgress').textContent = `${spellIdx + 1} / ${WORDS.length}. szó`;
+            document.getElementById('spellIcon').textContent = w.icon;
+            document.getElementById('spellHu').textContent = w.hu;
+            document.getElementById('spellPron').textContent = `Kiejtés: ${w.pron}`;
+            document.getElementById('spellFeedback').classList.add('hidden');
+            renderSpellWordUI();
+        }
+
+        function renderSpellWordUI() {
+            const w = WORDS[spellIdx];
+            const slotsEl = document.getElementById('spellSlots');
+            let html = '';
+            for (let i = 0; i < w.en.length; i++) {
+                const ch = spellTyped[i] ? spellTyped[i].ch : '';
+                html += `<div class="w-9 h-10 sm:w-10 sm:h-11 rounded-2xl border-2 ${ch ? 'bg-rose-600 text-white border-rose-700' : 'bg-white text-slate-400 border-dashed border-slate-300'} font-black text-base sm:text-lg flex items-center justify-center">${ch}</div>`;
+            }
+            slotsEl.innerHTML = html;
+
+            document.getElementById('spellPool').innerHTML = spellLetters.map((item, idx) => `
+                <button onclick="pickSpellLetter(${idx})" ${item.used || spellLocked ? 'disabled' : ''} class="bouncy-btn w-10 h-10 sm:w-11 sm:h-11 rounded-2xl font-black text-base border-2 ${item.used ? 'bg-slate-100 text-slate-300 border-slate-200' : 'bg-amber-100 hover:bg-amber-200 text-amber-950 border-amber-300'}">
+                    ${item.ch}
+                </button>
+            `).join('');
+        }
+
+        function pickSpellLetter(idx) {
+            if (spellLocked) return;
+            const item = spellLetters[idx];
+            if (!item || item.used) return;
+            playTone('click');
+            item.used = true;
+            spellTyped.push(item);
+            renderSpellWordUI();
+
+            const w = WORDS[spellIdx];
+            if (spellTyped.length === w.en.length) {
+                const attempt = spellTyped.map(x => x.ch).join('').toLowerCase();
+                const fb = document.getElementById('spellFeedback');
+                fb.classList.remove('hidden');
+                if (attempt === w.en) {
+                    spellLocked = true;
+                    renderSpellWordUI();
+                    speakEnglish(w.en);
+                    addStars(1);
+                    fb.className = 'mt-3 p-3 rounded-2xl text-center font-black text-xs sm:text-sm bg-emerald-100 text-emerald-950 border-2 border-emerald-300';
+                    fb.innerHTML = `🌟 Hibátlan! (+1 ⭐) <strong>${w.en.toUpperCase()} = ${w.hu}</strong>! <button onclick="nextSpellWord()" class="ml-2 px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs">Következő ➡️</button>`;
+                } else {
+                    playTone('error');
+                    fb.className = 'mt-3 p-3 rounded-2xl text-center font-black text-xs sm:text-sm bg-rose-100 text-rose-950 border-2 border-rose-300';
+                    fb.textContent = '❌ A betűk sorrendje még nem jó! Kattints az Újrakezdés gombra!';
+                }
+            }
+        }
+
+        function clearSpellWord() {
+            if (spellLocked) return;
+            playTone('click');
+            spellTyped = [];
+            spellLetters.forEach(l => { l.used = false; });
+            document.getElementById('spellFeedback').classList.add('hidden');
+            renderSpellWordUI();
+        }
+
+        function nextSpellWord() {
+            playTone('click');
+            spellIdx = (spellIdx + 1) % WORDS.length;
+            initSpellWord();
+        }
+
+        function speakCurrentSpellWord() {
+            speakEnglish(WORDS[spellIdx].en);
+        }
+
+        // =====================================================
+        // 4. FÜL: 12-KÉRDÉSES KVÍZ
+        // =====================================================
+        const QUIZ_QUESTIONS = [
+            { q: 'Mit jelent magyarul az „apple” szó?', opts: ['esernyő', 'alma', 'osztályterem', 'fehér tábla'], ans: 1, exp: 'apple [epöl] = alma 🍎.' },
+            { q: 'Mit jelent magyarul az „umbrella” szó?', opts: ['esernyő', 'iskolatáska', 'régi', 'fehér tábla'], ans: 0, exp: 'umbrella [ambrelö] = esernyő ☂️.' },
+            { q: 'Hogy mondjuk angolul azt, hogy „fehér tábla”?', opts: ['classroom', 'whiteboard', 'umbrella', 'apple'], ans: 1, exp: 'white (fehér) + board (tábla) = whiteboard 📋.' },
+            { q: 'Hogy mondjuk angolul azt, hogy „osztályterem”?', opts: ['classroom', 'whiteboard', 'new room', 'schoolbag'], ans: 0, exp: 'classroom [klászrum] = osztályterem 🏫.' },
+            { q: 'Mit jelent az „old” szó?', opts: ['új', 'piros', 'régi / öreg', 'nagy'], ans: 2, exp: 'old [óld] = régi / öreg 🕰️.' },
+            { q: 'Mi az „old” ellentéte angolul?', opts: ['apple', 'new', 'whiteboard', 'umbrella'], ans: 1, exp: 'old (régi) ↔ new [njú] (új) ✨.' },
+            { q: 'Melyik névelő illik elé: „It is ___ umbrella.”?', opts: ['a', 'an', 'new', 'are'], ans: 1, exp: 'Az „umbrella” magánhangzóval (u) kezdődik → an umbrella!' },
+            { q: 'Melyik névelő illik elé: „It is ___ apple.”?', opts: ['a', 'an', 'two', 'is'], ans: 1, exp: 'Az „apple” magánhangzóval (a) kezdődik → an apple!' },
+            { q: 'Melyik névelő illik elé: „This is ___ whiteboard.”?', opts: ['an', 'a', 'are', 'old'], ans: 1, exp: 'A „whiteboard” mássalhangzóval (w) kezdődik → a whiteboard!' },
+            { q: 'Mit jelent: „It is an old classroom.”?', opts: ['Ez egy új osztályterem.', 'Ez egy régi osztályterem.', 'Ez egy új esernyő.', 'Ez egy piros alma.'], ans: 1, exp: 'old = régi, classroom = osztályterem → Ez egy régi osztályterem.' },
+            { q: 'Melyik szó helyesen írva az „esernyő”?', opts: ['ambrela', 'umbrella', 'umbralla', 'unbrella'], ans: 1, exp: 'Helyesen: u-m-b-r-e-l-l-a (umbrella).' },
+            { q: 'Melyik mondat jelenti azt: „Ez egy új fehér tábla.”?', opts: ['It is an old whiteboard.', 'It is a new whiteboard.', 'It is a new classroom.', 'It is an apple.'], ans: 1, exp: 'new = új, whiteboard = fehér tábla → It is a new whiteboard.' }
+        ];
+
+        let qIdx = 0;
+        let qScore = 0;
+        let qSelected = null;
+
+        function renderQuiz() {
+            const box = document.getElementById('quizContainer');
+            if (qIdx >= QUIZ_QUESTIONS.length) {
+                const gotBonus = qScore >= 10;
+                box.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <div class="text-6xl">🍎🏆</div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-800">Well done! Végigmentél a Kvízen!</h2>
+                        <div class="inline-block bg-amber-50 border-2 border-amber-300 rounded-2xl px-6 py-3">
+                            <div class="text-xs font-extrabold text-amber-800 uppercase">Pontszámod</div>
+                            <div class="text-3xl font-black text-amber-600">${qScore} / ${QUIZ_QUESTIONS.length} ⭐</div>
+                        </div>
+                        ${gotBonus ? `
+                            <div class="inline-block bg-emerald-100 border-2 border-emerald-300 text-emerald-950 font-black text-sm px-4 py-2 rounded-2xl">
+                                🎉 Szuper teljesítmény! +3 bónusz csillagot kaptál!
+                            </div>
+                        ` : ''}
+                        <div>
+                            <button onclick="restartQuiz()" class="bouncy-btn px-6 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm shadow-lg">
+                                🔄 Újra próbálom
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const cur = QUIZ_QUESTIONS[qIdx];
+            box.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <span class="text-xs font-black uppercase bg-rose-100 text-rose-800 px-3 py-1 rounded-full">${qIdx + 1} / ${QUIZ_QUESTIONS.length}. kérdés</span>
+                    <span class="text-xs font-extrabold text-amber-700">Helyes: ${qScore} ⭐</span>
+                </div>
+                <h3 class="text-base sm:text-xl font-black text-slate-800 mb-4">${cur.q}</h3>
+                <div class="space-y-2.5">
+                    ${cur.opts.map((opt, i) => {
+                        let cls = 'bg-white hover:bg-rose-50 border-slate-200 text-slate-800';
+                        if (qSelected !== null) {
+                            if (i === cur.ans) cls = 'bg-emerald-100 border-emerald-400 text-emerald-950';
+                            else if (i === qSelected) cls = 'bg-rose-100 border-rose-400 text-rose-950';
+                            else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+                        }
+                        return `
+                            <button onclick="selectQuizOption(${i})" ${qSelected !== null ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-2xl border-2 font-extrabold text-xs sm:text-sm transition flex items-center gap-3 ${cls}">
+                                <span class="w-7 h-7 rounded-xl bg-slate-100 text-slate-700 font-black flex items-center justify-center shrink-0 text-xs">${String.fromCharCode(65 + i)}</span>
+                                <span>${opt}</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+                ${qSelected !== null ? `
+                    <div class="mt-4 p-3.5 rounded-2xl border-2 ${qSelected === cur.ans ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-rose-50 border-rose-300 text-rose-950'} text-xs sm:text-sm font-bold">
+                        <div class="font-black mb-1">${qSelected === cur.ans ? '✅ Great job! (+1 ⭐)' : '❌ Oops!'}</div>
+                        <div>${cur.exp}</div>
+                    </div>
+                    <div class="mt-4 text-right">
+                        <button onclick="nextQuizQuestion()" class="bouncy-btn px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs sm:text-sm shadow">
+                            ${qIdx + 1 < QUIZ_QUESTIONS.length ? 'Következő ➡️' : 'Eredmény 🏆'}
+                        </button>
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        function selectQuizOption(idx) {
+            if (qSelected !== null) return;
+            qSelected = idx;
+            if (idx === QUIZ_QUESTIONS[qIdx].ans) {
+                qScore++;
+                addStars(1);
+            } else {
+                playTone('error');
+            }
+            renderQuiz();
+        }
+
+        function nextQuizQuestion() {
+            playTone('click');
+            qIdx++;
+            qSelected = null;
+            if (qIdx >= QUIZ_QUESTIONS.length) {
+                if (qScore >= 10) addStars(3);
+                if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
+            }
+            renderQuiz();
+        }
+
+        function restartQuiz() {
+            playTone('click');
+            qIdx = 0;
+            qScore = 0;
+            qSelected = null;
+            renderQuiz();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            refreshStars();
+            if (window.LauraApp && LauraApp.onUpdate) {
+                LauraApp.onUpdate(refreshStars);
+            }
+            renderWordCards();
+            renderFindRound();
+            renderArticle();
+            initSpellWord();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>

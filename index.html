@@ -69,7 +69,7 @@
                 <div class="summary-stat-card theme-tint wide-mobile">
                     <span class="summary-stat-icon">🎯</span>
                     <div>
-                        <div class="summary-stat-value" id="summaryActiveModules">0 / 22</div>
+                        <div class="summary-stat-value" id="summaryActiveModules">0 / 23</div>
                         <div class="summary-stat-label">Kipróbált modul</div>
                     </div>
                 </div>
@@ -177,6 +177,13 @@
                     <span>🎒 Iskolai dolgok angolul – School Things</span>
                     <span class="app-btn-right">
                         <span class="lesson-star-badge empty" id="badge-angol_iskola">⭐ 0</span>
+                        <span class="icon">👉</span>
+                    </span>
+                </a>
+                <a href="./angol-szavak.html" class="app-btn" data-lesson-id="angol_szavak">
+                    <span>🍎 Új angol szavak – Apple, Umbrella, Classroom...</span>
+                    <span class="app-btn-right">
+                        <span class="lesson-star-badge empty" id="badge-angol_szavak">⭐ 0</span>
                         <span class="icon">👉</span>
                     </span>
                 </a>
@@ -591,7 +598,8 @@
                 lessons: [
                     { id: 'angol_szinek', label: '🎨 Angol színek – Colours' },
                     { id: 'angol_szamok', label: '🔢 Angol számok – Numbers (0–100)' },
-                    { id: 'angol_iskola', label: '🎒 Iskolai dolgok – School Things' }
+                    { id: 'angol_iskola', label: '🎒 Iskolai dolgok – School Things' },
+                    { id: 'angol_szavak', label: '🍎 Új angol szavak – Apple, Umbrella...' }
                 ]
             },
             {
@@ -646,7 +654,7 @@
             }
 
             // Lecke-jelvények és láthatóság frissítése
-            const lessonIds = ['szorzas', 'maradekos', 'ketjegyu', 'muveletisorrend', 'szoveges', 'geometria', 'szovegertes', 'pcreszek', 'billentyuzet', 'eger', 'windows', 'szilard', 'vizlabor', 'legnemu', 'suruseg', 'vizkorforgas', 'eletkorulmenyek', 'angol_szinek', 'angol_szamok', 'angol_iskola', 'enek_ritmus'];
+            const lessonIds = ['szorzas', 'maradekos', 'ketjegyu', 'muveletisorrend', 'szoveges', 'geometria', 'szovegertes', 'pcreszek', 'billentyuzet', 'eger', 'windows', 'szilard', 'vizlabor', 'legnemu', 'suruseg', 'vizkorforgas', 'eletkorulmenyek', 'angol_szinek', 'angol_szamok', 'angol_iskola', 'angol_szavak', 'enek_ritmus'];
             let activeModules = (felmeroStats.tested > 0 && !hiddenSet.has('felmero')) ? 1 : 0;
 
             lessonIds.forEach(id => {
@@ -696,7 +704,7 @@
             // Kategória összesítők
             const mathStars = LauraApp.getStars('szorzas') + LauraApp.getStars('felmero') + LauraApp.getStars('maradekos') + LauraApp.getStars('ketjegyu') + LauraApp.getStars('muveletisorrend') + LauraApp.getStars('szoveges') + LauraApp.getStars('geometria');
             const readingStars = LauraApp.getStars('szovegertes');
-            const englishStars = LauraApp.getStars('angol_szinek') + LauraApp.getStars('angol_szamok') + LauraApp.getStars('angol_iskola');
+            const englishStars = LauraApp.getStars('angol_szinek') + LauraApp.getStars('angol_szamok') + LauraApp.getStars('angol_iskola') + LauraApp.getStars('angol_szavak');
             const digiStars = LauraApp.getStars('pcreszek') + LauraApp.getStars('billentyuzet') + LauraApp.getStars('eger') + LauraApp.getStars('windows');
             const natureStars = LauraApp.getStars('szilard') + LauraApp.getStars('vizlabor') + LauraApp.getStars('legnemu') + LauraApp.getStars('suruseg') + LauraApp.getStars('vizkorforgas') + LauraApp.getStars('eletkorulmenyek');
             const musicStars = LauraApp.getStars('enek_ritmus');

@@ -39,7 +39,8 @@
         'windows',
         'enek_ritmus',
         'geometria',
-        'eletkorulmenyek'
+        'eletkorulmenyek',
+        'angol_szavak'
     ];
 
     function generateRandomCloudCode() {
@@ -84,7 +85,8 @@
                 windows: 0,
                 enek_ritmus: 0,
                 geometria: 0,
-                eletkorulmenyek: 0
+                eletkorulmenyek: 0,
+                angol_szavak: 0
             },
             hiddenLessons: [],
             hiddenLessonsUpdatedAt: 0,
