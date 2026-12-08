@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🦋 Életkörülmények és életjelenségek (3. osztály)</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <script src="./vendor/tailwindcss.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <script src="./vendor/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app-shared.js"></script>
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            min-height: 100vh;
+            color: #1e293b;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 14px 34px -10px rgba(15, 23, 42, 0.12);
+        }
+
+        .bouncy-btn {
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+        }
+        .bouncy-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+        .bouncy-btn:active:not(:disabled) {
+            transform: translateY(1px) scale(0.97);
+        }
+
+        /* Animációk az SVG illusztrációkhoz és a szimulátorhoz */
+        @keyframes floatSlow {
+            0%, 100% { transform: translate(0px, 0px); }
+            50% { transform: translate(10px, -12px); }
+        }
+        .anim-float {
+            animation: floatSlow 3.2s ease-in-out infinite;
+        }
+
+        @keyframes bunnyHop {
+            0%, 100% { transform: translateY(0px); }
+            45% { transform: translateY(-10px); }
+            70% { transform: translateY(0px); }
+        }
+        .anim-hop {
+            animation: bunnyHop 1.8s ease-in-out infinite;
+        }
+
+        @keyframes sunSpin {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.07) rotate(10deg); }
+        }
+        .anim-sun {
+            animation: sunSpin 3.6s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes bubbleUp {
+            0% { transform: translateY(0px) scale(0.8); opacity: 0.2; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-28px) scale(1.15); opacity: 0; }
+        }
+        .anim-bubble-1 { animation: bubbleUp 1.8s ease-in-out infinite; }
+        .anim-bubble-2 { animation: bubbleUp 1.8s ease-in-out 0.6s infinite; }
+        .anim-bubble-3 { animation: bubbleUp 1.8s ease-in-out 1.2s infinite; }
+
+        @keyframes breezeFlow {
+            0% { stroke-dashoffset: 36; opacity: 0.35; }
+            50% { opacity: 0.9; }
+            100% { stroke-dashoffset: 0; opacity: 0.35; }
+        }
+        .anim-breeze {
+            stroke-dasharray: 10 8;
+            animation: breezeFlow 1.8s linear infinite;
+        }
+
+        @keyframes snowDrop {
+            0% { transform: translateY(-10px); opacity: 0; }
+            30% { opacity: 0.95; }
+            100% { transform: translateY(75px); opacity: 0; }
+        }
+        .anim-snow-1 { animation: snowDrop 2.1s linear infinite; }
+        .anim-snow-2 { animation: snowDrop 2.1s linear 0.7s infinite; }
+        .anim-snow-3 { animation: snowDrop 2.1s linear 1.4s infinite; }
+
+        @keyframes shimmerWater {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(6px); }
+        }
+        .anim-water {
+            animation: shimmerWater 2.2s ease-in-out infinite;
+        }
+
+        @keyframes heatShimmer {
+            0%, 100% { transform: translateY(0px); opacity: 0.45; }
+            50% { transform: translateY(-8px); opacity: 0.95; }
+        }
+        .anim-heat {
+            animation: heatShimmer 1.3s ease-in-out infinite;
+        }
+
+        @keyframes growStepPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+        .anim-grow {
+            animation: growStepPulse 2.4s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+    </style>
+</head>
+<body class="pb-16">
+
+    <!-- FELSŐ NAVIGÁCIÓS FEJLÉC -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-emerald-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="./index.html" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm px-3 py-2 rounded-2xl transition shadow-sm">
+                    <span>⬅️</span>
+                    <span>Főoldal</span>
+                </a>
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-2xl shadow-md shrink-0">
+                        🦋
+                    </div>
+                    <div>
+                        <h1 class="text-sm sm:text-xl font-black text-slate-800 leading-tight">
+                            Életkörülmények és életjelenségek
+                        </h1>
+                        <p class="text-[11px] sm:text-xs font-bold text-emerald-700 hidden sm:block">
+                            3. osztályos Környezetismeret • Interaktív élővilág-labor
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="toggleSound()" id="soundToggleBtn" class="p-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-base transition" title="Hang be/ki">
+                    🔊
+                </button>
+                <div class="flex items-center gap-1.5 bg-amber-50 border-2 border-amber-300 px-3.5 py-1 rounded-2xl shadow-sm">
+                    <span class="text-lg">⭐</span>
+                    <span id="starCount" class="font-black text-amber-800 text-base">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 4 FŐ FÜL -->
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 mt-4">
+        <div class="bg-white/85 backdrop-blur p-1.5 rounded-3xl shadow-sm border border-emerald-100 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <button onclick="switchTab('phenomena')" id="tab-btn-phenomena" class="py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 bg-emerald-600 text-white shadow">
+                <span>🌿</span> <span>1. Életjelenségek</span>
+            </button>
+            <button onclick="switchTab('conditions')" id="tab-btn-conditions" class="py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-emerald-50">
+                <span>☀️</span> <span>2. Életkörülmények</span>
+            </button>
+            <button onclick="switchTab('games')" id="tab-btn-games" class="py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-emerald-50">
+                <span>🎮</span> <span>3. Gyakorló Játékok</span>
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-emerald-50">
+                <span>🏆</span> <span>4. Nagy Kvíz (12)</span>
+            </button>
+        </div>
+    </div>
+
+    <main class="max-w-5xl mx-auto px-3 sm:px-6 mt-5 space-y-6">
+
+        <!-- =============================================================== -->
+        <!-- 1. FÜL: ÉLETJELENSÉGEK (5 ÁLLOMÁS + ÉLŐ VS. ÉLETTELEN)          -->
+        <!-- =============================================================== -->
+        <section id="view-phenomena" class="space-y-6">
+
+            <!-- Arany szabály doboz -->
+            <div class="rounded-3xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white p-5 sm:p-6 shadow-lg border-2 border-emerald-300">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="inline-block bg-white/20 text-white font-black text-xs px-3 py-1 rounded-full uppercase tracking-wide">
+                        📜 Az 5 Életjelenség Aranyszabálya
+                    </span>
+                    <span id="phenomenaProgressBadge" class="bg-amber-300 text-slate-900 font-black text-xs px-3 py-1 rounded-full shadow-sm">
+                        Felfedezve: 1 / 5
+                    </span>
+                </div>
+                <p class="text-base sm:text-xl font-extrabold leading-relaxed">
+                    „Az élőlények <span class="underline decoration-amber-300 decoration-4">mozognak</span>,
+                    <span class="underline decoration-amber-300 decoration-4">táplálkoznak</span>,
+                    <span class="underline decoration-amber-300 decoration-4">lélegeznek</span>,
+                    <span class="underline decoration-amber-300 decoration-4">szaporodnak</span>,
+                    <span class="underline decoration-amber-300 decoration-4">növekednek</span>.”
+                </p>
+                <p class="text-xs sm:text-sm font-bold text-emerald-50 mt-1.5">
+                    Minden élőlényre (emberekre, állatokra, növényekre és gombákra is!) igaz ez az 5 dolog. Kattints lent az 5 gombra és fedezd fel őket! (+1 ⭐ minden új jelenségért!)
+                </p>
+            </div>
+
+            <!-- Interaktív 5 állomásos felfedező -->
+            <div class="glass-panel rounded-3xl p-4 sm:p-6">
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-5" id="phenomenaButtons"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-slate-50 border-2 border-emerald-100 rounded-3xl p-4 sm:p-5">
+                    <div class="md:col-span-5 flex justify-center">
+                        <svg id="phenomenonSvg" viewBox="0 0 320 200" class="w-full max-w-[340px] bg-white rounded-2xl border-2 border-emerald-200 shadow-inner"></svg>
+                    </div>
+                    <div class="md:col-span-7 space-y-3" id="phenomenonDetail"></div>
+                </div>
+            </div>
+
+            <!-- Honnan tudjuk, hogy valami ÉLŐLÉNY? (Élő vs. Élettelen) -->
+            <div class="glass-panel rounded-3xl p-4 sm:p-6">
+                <h2 class="text-lg sm:text-2xl font-black text-slate-800 mb-1 flex items-center gap-2">
+                    <span>🔍</span> <span>Honnan tudjuk, hogy valami ÉLŐLÉNY?</span>
+                </h2>
+                <p class="text-xs sm:text-sm font-bold text-slate-500 mb-4">
+                    Egy dolog csak akkor élőlény, ha <strong>mind az 5 életjelenség</strong> igaz rá! Vigyázz a csapdákkal!
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="rounded-3xl bg-emerald-50 border-2 border-emerald-300 p-4 sm:p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-black text-emerald-900 text-base sm:text-lg">✅ Élőlények</span>
+                            <span class="text-2xl">🐶🌳🌷🍄</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-emerald-950 mb-3">
+                            Mozognak, táplálkoznak, lélegeznek, szaporodnak és növekednek – igen, a <strong>növények és a gombák is</strong>!
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs font-extrabold">
+                            <span class="px-2.5 py-1 rounded-xl bg-white border border-emerald-200 text-emerald-900">🐕 Kutya</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-white border border-emerald-200 text-emerald-900">🦋 Pillangó</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-white border border-emerald-200 text-emerald-900">🌳 Tölgyfa</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-white border border-emerald-200 text-emerald-900">🌷 Tulipán</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-white border border-emerald-200 text-emerald-900">🍄 Gomba</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-white border border-emerald-200 text-emerald-900">👧 Ember</span>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl bg-amber-50 border-2 border-amber-300 p-4 sm:p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-black text-amber-950 text-base sm:text-lg">🪨 Élettelen dolgok</span>
+                            <span class="text-2xl">🪨🚗💧☁️</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-700 mb-3">
+                            <strong>Becsapós csapda!</strong> Az autó, a felhő vagy a játékrobot <em>mozog</em>, mégis <strong>élettelen</strong>, mert nem lélegzik, nem növekszik és nem szaporodik!
+                        </p>
+                        <div class="p-3 rounded-2xl bg-white border border-amber-200 text-xs font-extrabold text-amber-950">
+                            💡 A <strong>víz</strong>, a <strong>fény</strong> és a <strong>levegő</strong> önmagukban <em>élettelen életkörülmények</em>, de nélkülük az élőlények nem tudnak élni!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 2. FÜL: ÉLETKÖRÜLMÉNYEK (INTERAKTÍV ÉLŐHELY-LABOR SZIMULÁTOR)    -->
+        <!-- =============================================================== -->
+        <section id="view-conditions" class="hidden space-y-6">
+
+            <!-- Arany szabály doboz -->
+            <div class="rounded-3xl bg-gradient-to-r from-teal-600 to-sky-600 text-white p-5 sm:p-6 shadow-lg border-2 border-teal-300">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="inline-block bg-white/20 text-white font-black text-xs px-3 py-1 rounded-full uppercase tracking-wide">
+                        🌍 Az 5 Életkörülmény Aranyszabálya
+                    </span>
+                    <span id="conditionsProgressBadge" class="bg-amber-300 text-slate-900 font-black text-xs px-3 py-1 rounded-full shadow-sm">
+                        Kipróbált kísérletek: 0 / 5
+                    </span>
+                </div>
+                <p class="text-base sm:text-xl font-extrabold leading-relaxed">
+                    „Az élőlényeknek az élethez <span class="underline decoration-amber-300 decoration-4">vízre</span>,
+                    <span class="underline decoration-amber-300 decoration-4">fényre</span>,
+                    <span class="underline decoration-amber-300 decoration-4">levegőre</span>,
+                    <span class="underline decoration-amber-300 decoration-4">táplálékra</span> és
+                    <span class="underline decoration-amber-300 decoration-4">megfelelő hőmérsékletre</span> van szükségük.”
+                </p>
+                <p class="text-xs sm:text-sm font-bold text-teal-50 mt-1.5">
+                    Kapcsold ki egyesével az életkörülményeket az Élőhely-Laborban, és figyeld meg, hogyan reagál a virág, a nyuszi és a pillangó! Mind az 5 kísérletért +1 ⭐ jár!
+                </p>
+            </div>
+
+            <!-- Interaktív Élőhely-Labor -->
+            <div class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg sm:text-2xl font-black text-slate-800 flex items-center gap-2">
+                            <span>🔬</span> <span>Interaktív Élőhely-Labor</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm font-bold text-slate-500">
+                            Állítsd be a 5 feltételt, és nézd meg élőben, mi történik a réten!
+                        </p>
+                    </div>
+                    <button onclick="resetHabitat()" class="bouncy-btn px-3.5 py-2 rounded-2xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 font-black text-xs sm:text-sm">
+                        ✨ Minden ideális állapotba állítása
+                    </button>
+                </div>
+
+                <!-- SVG szimulátor vászon -->
+                <div class="rounded-3xl overflow-hidden border-4 border-teal-200 shadow-inner bg-sky-100">
+                    <svg id="habitatSvg" viewBox="0 0 800 320" class="w-full h-auto block"></svg>
+                </div>
+
+                <!-- 5 interaktív vezérlő -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                    <!-- 1. Víz -->
+                    <div class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-3 flex flex-col justify-between gap-2">
+                        <div class="font-black text-sky-900 text-sm">💧 1. Víz</div>
+                        <button onclick="toggleCondition('water')" id="ctrl-water" class="bouncy-btn w-full py-2 px-2.5 rounded-xl font-black text-xs text-white bg-sky-600 shadow">
+                            Van víz ✅
+                        </button>
+                    </div>
+
+                    <!-- 2. Fény -->
+                    <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-3 flex flex-col justify-between gap-2">
+                        <div class="font-black text-amber-900 text-sm">☀️ 2. Fény</div>
+                        <button onclick="toggleCondition('light')" id="ctrl-light" class="bouncy-btn w-full py-2 px-2.5 rounded-xl font-black text-xs text-slate-900 bg-amber-400 shadow">
+                            Van napfény ✅
+                        </button>
+                    </div>
+
+                    <!-- 3. Levegő -->
+                    <div class="rounded-2xl bg-teal-50 border-2 border-teal-200 p-3 flex flex-col justify-between gap-2">
+                        <div class="font-black text-teal-900 text-sm">🌬️ 3. Levegő</div>
+                        <button onclick="toggleCondition('air')" id="ctrl-air" class="bouncy-btn w-full py-2 px-2.5 rounded-xl font-black text-xs text-white bg-teal-600 shadow">
+                            Friss levegő ✅
+                        </button>
+                    </div>
+
+                    <!-- 4. Táplálék -->
+                    <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-3 flex flex-col justify-between gap-2">
+                        <div class="font-black text-emerald-900 text-sm">🍎 4. Táplálék</div>
+                        <button onclick="toggleCondition('food')" id="ctrl-food" class="bouncy-btn w-full py-2 px-2.5 rounded-xl font-black text-xs text-white bg-emerald-600 shadow">
+                            Van táplálék ✅
+                        </button>
+                    </div>
+
+                    <!-- 5. Hőmérséklet -->
+                    <div class="rounded-2xl bg-rose-50 border-2 border-rose-200 p-3 flex flex-col justify-between gap-2">
+                        <div class="font-black text-rose-900 text-sm">🌡️ 5. Hőmérséklet</div>
+                        <div class="grid grid-cols-3 gap-1">
+                            <button onclick="setTemperature('cold')" id="ctrl-temp-cold" class="py-1.5 px-1 rounded-lg font-black text-[11px] bg-white text-sky-700 border border-sky-200">
+                                ❄️ -20°C
+                            </button>
+                            <button onclick="setTemperature('ideal')" id="ctrl-temp-ideal" class="py-1.5 px-1 rounded-lg font-black text-[11px] bg-emerald-600 text-white shadow">
+                                🌤️ 22°C ✅
+                            </button>
+                            <button onclick="setTemperature('hot')" id="ctrl-temp-hot" class="py-1.5 px-1 rounded-lg font-black text-[11px] bg-white text-rose-700 border border-rose-200">
+                                🔥 55°C
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dinamikus magyarázó doboz -->
+                <div id="habitatStatusBox" class="rounded-2xl p-4 sm:p-5 border-2 bg-emerald-50 border-emerald-300 text-emerald-950"></div>
+            </div>
+
+            <!-- Az 5 életkörülmény képes összefoglaló kártyái -->
+            <div class="glass-panel rounded-3xl p-4 sm:p-6">
+                <h3 class="text-lg sm:text-xl font-black text-slate-800 mb-4 flex items-center gap-2">
+                    <span>📚</span> <span>Az 5 életkörülmény röviden – miért fontosak?</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-4">
+                        <div class="text-2xl mb-1">💧</div>
+                        <h4 class="font-black text-sky-900 text-base mb-1">1. Víz</h4>
+                        <p class="text-xs sm:text-sm font-bold text-slate-700">
+                            Minden élőlény testének nagy része víz! A növények gyökerükkel szívják fel, az állatok megisszák (a halak benne élnek). Víz nélkül minden kiszárad.
+                        </p>
+                    </div>
+                    <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-4">
+                        <div class="text-2xl mb-1">☀️</div>
+                        <h4 class="font-black text-amber-900 text-base mb-1">2. Fény</h4>
+                        <p class="text-xs sm:text-sm font-bold text-slate-700">
+                            A zöld növények csak napfény segítségével tudnak saját táplálékot készíteni! Az állatok és az emberek pedig a fény segítségével látnak és tájékozódnak.
+                        </p>
+                    </div>
+                    <div class="rounded-2xl bg-teal-50 border-2 border-teal-200 p-4">
+                        <div class="text-2xl mb-1">🌬️</div>
+                        <h4 class="font-black text-teal-900 text-base mb-1">3. Levegő</h4>
+                        <p class="text-xs sm:text-sm font-bold text-slate-700">
+                            A levegőben található oxigénre minden élőlénynek szüksége van a légzéshez – még a vízben élő halaknak is (a vízben oldott levegőből)!
+                        </p>
+                    </div>
+                    <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-4">
+                        <div class="text-2xl mb-1">🍎</div>
+                        <h4 class="font-black text-emerald-900 text-base mb-1">4. Táplálék</h4>
+                        <p class="text-xs sm:text-sm font-bold text-slate-700">
+                            A táplálék adja az energiát a mozgáshoz és az építőanyagot a növekedéshez. A növények a talajból és a napfényből, az állatok növényekből vagy más állatokból jutnak hozzá.
+                        </p>
+                    </div>
+                    <div class="rounded-2xl bg-rose-50 border-2 border-rose-200 p-4">
+                        <div class="text-2xl mb-1">🌡️</div>
+                        <h4 class="font-black text-rose-900 text-base mb-1">5. Megfelelő hőmérséklet</h4>
+                        <p class="text-xs sm:text-sm font-bold text-slate-700">
+                            Sem a túl nagy fagy, sem a perzselő forróság nem jó az élőlények többségének. A kellemes, fajhoz illő hőmérséklet nélkül megfagynak vagy kiszáradnak.
+                        </p>
+                    </div>
+                    <div class="rounded-2xl bg-purple-50 border-2 border-purple-200 p-4 flex flex-col justify-center">
+                        <div class="text-2xl mb-1">🧩</div>
+                        <h4 class="font-black text-purple-900 text-base mb-1">Mind az 5 együtt!</h4>
+                        <p class="text-xs sm:text-sm font-bold text-slate-700">
+                            Ha csak <strong>egyetlen</strong> életkörülmény is teljesen hiányzik tartósan, az élőlény elpusztul – ezért kell óvni a természet tisztaságát!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 3. FÜL: GYAKORLÓ JÁTÉKOK (3 ÖNÁLLÓ KÁRTYAZÁROLT MINI-JÁTÉK)     -->
+        <!-- =============================================================== -->
+        <section id="view-games" class="hidden space-y-6">
+
+            <!-- 1. Játék: Életkörülmény vagy Életjelenség? -->
+            <div class="glass-panel rounded-3xl p-4 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <span class="inline-block bg-amber-100 text-amber-900 font-black text-xs px-3 py-1 rounded-full mb-1">
+                            🧺 1. Játék: Válogató (12 kártya)
+                        </span>
+                        <h2 class="text-base sm:text-xl font-black text-slate-800">
+                            Életkörülmény vagy Életjelenség?
+                        </h2>
+                    </div>
+                    <span id="game1Counter" class="text-xs font-black bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-xl">
+                        Kártya: 1 / 12
+                    </span>
+                </div>
+
+                <div class="bg-gradient-to-r from-emerald-50 via-teal-50 to-amber-50 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 text-center mb-4">
+                    <div id="game1Emoji" class="text-4xl mb-2">💧</div>
+                    <div id="game1Prompt" class="text-lg sm:text-2xl font-black text-slate-800">Víz</div>
+                    <div class="text-xs font-bold text-slate-500 mt-1">Döntsd el, melyik csoportba tartozik!</div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                    <button onclick="answerGame1('phenomenon')" id="g1BtnPhenom" class="bouncy-btn py-3.5 px-4 rounded-2xl bg-emerald-100 hover:bg-emerald-200 border-2 border-emerald-300 font-black text-emerald-950 text-sm sm:text-base">
+                        ⚡ Életjelenség (Mit csinál az élőlény?)
+                    </button>
+                    <button onclick="answerGame1('condition')" id="g1BtnCond" class="bouncy-btn py-3.5 px-4 rounded-2xl bg-sky-100 hover:bg-sky-200 border-2 border-sky-300 font-black text-sky-950 text-sm sm:text-base">
+                        🌍 Életkörülmény (Mire van szüksége?)
+                    </button>
+                </div>
+
+                <div id="game1Feedback" class="hidden p-3.5 rounded-2xl text-center font-black text-xs sm:text-sm mb-3"></div>
+                <div class="text-right">
+                    <button onclick="nextGame1()" id="game1NextBtn" class="hidden bouncy-btn px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm shadow">
+                        Következő kártya ➡️
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Játék: Melyik életjelenséget látod? -->
+            <div class="glass-panel rounded-3xl p-4 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <span class="inline-block bg-teal-100 text-teal-900 font-black text-xs px-3 py-1 rounded-full mb-1">
+                            🔍 2. Játék: Természet-nyomozó (10 példa)
+                        </span>
+                        <h2 class="text-base sm:text-xl font-black text-slate-800">
+                            Melyik életjelenséget látod a példában?
+                        </h2>
+                    </div>
+                    <span id="game2Counter" class="text-xs font-black bg-teal-100 text-teal-900 px-3 py-1.5 rounded-xl">
+                        Példa: 1 / 10
+                    </span>
+                </div>
+
+                <div class="bg-teal-50/90 border-2 border-teal-200 rounded-2xl p-4 sm:p-5 text-center mb-4">
+                    <div id="game2Emoji" class="text-4xl mb-2">🌻</div>
+                    <div id="game2Prompt" class="text-base sm:text-xl font-black text-slate-800"></div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-3" id="game2Choices"></div>
+                <div id="game2Feedback" class="hidden p-3.5 rounded-2xl text-center font-black text-xs sm:text-sm mb-3"></div>
+                <div class="text-right">
+                    <button onclick="nextGame2()" id="game2NextBtn" class="hidden bouncy-btn px-5 py-2.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-black text-xs sm:text-sm shadow">
+                        Következő példa ➡️
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. Játék: Élő vagy Élettelen? -->
+            <div class="glass-panel rounded-3xl p-4 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <span class="inline-block bg-purple-100 text-purple-900 font-black text-xs px-3 py-1 rounded-full mb-1">
+                            ⚖️ 3. Játék: Élő vagy Élettelen? (10 kártya, csapdákkal!)
+                        </span>
+                        <h2 class="text-base sm:text-xl font-black text-slate-800">
+                            Döntsd el, hogy élőlény vagy élettelen dolog!
+                        </h2>
+                    </div>
+                    <span id="game3Counter" class="text-xs font-black bg-purple-100 text-purple-900 px-3 py-1.5 rounded-xl">
+                        Kártya: 1 / 10
+                    </span>
+                </div>
+
+                <div class="bg-purple-50/80 border-2 border-purple-200 rounded-2xl p-4 sm:p-5 text-center mb-4">
+                    <div id="game3Emoji" class="text-4xl mb-2">🐶</div>
+                    <div id="game3Prompt" class="text-lg sm:text-2xl font-black text-slate-800">Kiskutya</div>
+                    <div class="text-xs font-bold text-slate-500 mt-1">Gondold végig: mind az 5 életjelenség igaz rá?</div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mb-3 max-w-lg mx-auto">
+                    <button onclick="answerGame3('live')" id="g3BtnLive" class="bouncy-btn py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm sm:text-base shadow">
+                        🌱 ÉLŐLÉNY
+                    </button>
+                    <button onclick="answerGame3('nonlive')" id="g3BtnNonlive" class="bouncy-btn py-3.5 px-4 rounded-2xl bg-slate-600 hover:bg-slate-700 text-white font-black text-sm sm:text-base shadow">
+                        🪨 ÉLETTELEN
+                    </button>
+                </div>
+
+                <div id="game3Feedback" class="hidden p-3.5 rounded-2xl text-center font-black text-xs sm:text-sm mb-3"></div>
+                <div class="text-right">
+                    <button onclick="nextGame3()" id="game3NextBtn" class="hidden bouncy-btn px-5 py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-black text-xs sm:text-sm shadow">
+                        Következő ➡️
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- 4. FÜL: 12-KÉRDÉSES ÖSSZEFOGLALÓ KVÍZ                           -->
+        <!-- =============================================================== -->
+        <section id="view-quiz" class="hidden max-w-2xl mx-auto">
+            <div class="glass-panel rounded-3xl p-5 sm:p-7" id="quizContainer"></div>
+        </section>
+
+    </main>
+
+    <script>
+        const LESSON_KEY = 'eletkorulmenyek';
+        let stars = 0;
+        let soundEnabled = true;
+        let sharedAudioCtx = null;
+
+        function getAudioCtx() {
+            if (!sharedAudioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) sharedAudioCtx = new AudioCtx();
+            }
+            if (sharedAudioCtx && (sharedAudioCtx.state === 'suspended' || sharedAudioCtx.state === 'interrupted')) {
+                sharedAudioCtx.resume();
+            }
+            return sharedAudioCtx;
+        }
+
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                if (type === 'click') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(560, now);
+                    gain.gain.setValueAtTime(0.07, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.07);
+                } else if (type === 'win') {
+                    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.065);
+                        gain.gain.setValueAtTime(0.14, now + i * 0.065);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.22);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + i * 0.065);
+                        osc.stop(now + i * 0.065 + 0.24);
+                    });
+                } else if (type === 'error') {
+                    [240, 190].forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.13);
+                        gain.gain.setValueAtTime(0.1, now + i * 0.13);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.13 + 0.22);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + i * 0.13);
+                        osc.stop(now + i * 0.13 + 0.24);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        function refreshStars() {
+            stars = window.LauraApp ? LauraApp.getStars(LESSON_KEY) : stars;
+            const el = document.getElementById('starCount');
+            if (el) el.textContent = stars;
+        }
+
+        function addStars(amount) {
+            stars = window.LauraApp ? LauraApp.addStars(LESSON_KEY, amount) : (stars + amount);
+            const el = document.getElementById('starCount');
+            if (el) el.textContent = stars;
+            playTone('win');
+        }
+
+        function switchTab(tab) {
+            playTone('click');
+            ['phenomena', 'conditions', 'games', 'quiz'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tab) {
+                    btn.className = 'py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 bg-emerald-600 text-white shadow';
+                } else {
+                    btn.className = 'py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-emerald-50';
+                }
+            });
+        }
+
+        // =====================================================
+        // 1. FÜL: AZ 5 ÉLETJELENSÉG INTERAKTÍV FELFEDEZŐ
+        // =====================================================
+        const PHENOMENA = [
+            {
+                id: 'mozgas',
+                btn: '🏃 1. Mozgás',
+                badge: '1. életjelenség',
+                title: '🏃 Mozgás',
+                desc: 'Minden élőlény képes helyváltoztatásra vagy helyzetváltoztatásra. Mozognak az állatok, de bizony a növények is!',
+                animals: 'A nyuszi ugrik, a madár és a pillangó repül, a hal úszik, a csiga csúszik – így keresnek táplálékot vagy menekülnek.',
+                plants: 'A növények nem sétálnak el, mégis mozognak! A napraforgó a Nap felé fordul, a tulipán szirmai reggel kinyílnak, este becsukódnak, a gyökér pedig a víz felé nő.',
+                tip: '💡 Csapda: Az autó vagy a szél fújta felhő is mozog, mégsem élőlény, mert nem lélegzik, nem növekszik és nem szaporodik!',
+                svg: `
+                    <rect x="0" y="0" width="320" height="200" fill="#f0fdf4"/>
+                    <rect x="0" y="152" width="320" height="48" fill="#86efac"/>
+                    <!-- Nap -->
+                    <circle cx="270" cy="38" r="22" fill="#fde047" stroke="#f59e0b" stroke-width="3" class="anim-sun"/>
+                    <!-- Napraforgó a Nap felé fordul -->
+                    <path d="M235 162 Q242 118 252 92" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+                    <ellipse cx="230" cy="130" rx="14" ry="7" fill="#22c55e" transform="rotate(-25 230 130)"/>
+                    <g transform="translate(254,88) rotate(20)">
+                        <circle cx="0" cy="-16" r="8" fill="#facc15"/><circle cx="15" cy="-5" r="8" fill="#facc15"/>
+                        <circle cx="10" cy="14" r="8" fill="#facc15"/><circle cx="-10" cy="14" r="8" fill="#facc15"/>
+                        <circle cx="-15" cy="-5" r="8" fill="#facc15"/>
+                        <circle cx="0" cy="0" r="11" fill="#78350f"/>
+                    </g>
+                    <!-- Ugráló nyuszi -->
+                    <g class="anim-hop">
+                        <ellipse cx="95" cy="138" rx="26" ry="18" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
+                        <circle cx="118" cy="122" r="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
+                        <ellipse cx="113" cy="98" rx="4.5" ry="13" fill="#e2e8f0" stroke="#64748b" stroke-width="2" transform="rotate(-12 113 98)"/>
+                        <ellipse cx="123" cy="98" rx="4.5" ry="13" fill="#fecdd3" stroke="#64748b" stroke-width="2" transform="rotate(8 123 98)"/>
+                        <circle cx="123" cy="120" r="2.2" fill="#0f172a"/>
+                        <circle cx="131" cy="124" r="2.5" fill="#fb7185"/>
+                        <circle cx="68" cy="138" r="7" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+                    </g>
+                    <!-- Repülő pillangó -->
+                    <g class="anim-float">
+                        <path d="M90 55 C72 36, 56 54, 80 68 C64 78, 82 90, 92 70" fill="#ec4899" stroke="#be185d" stroke-width="2"/>
+                        <path d="M94 55 C112 36, 128 54, 104 68 C120 78, 102 90, 92 70" fill="#f472b6" stroke="#be185d" stroke-width="2"/>
+                        <line x1="92" y1="52" x2="92" y2="75" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M60 72 Q72 68 78 65" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+                    </g>
+                    <text x="160" y="186" text-anchor="middle" font-size="13" font-weight="900" fill="#14532d">Repül, ugrik – és a virág is a Nap felé fordul!</text>
+                `
+            },
+            {
+                id: 'taplalkozas',
+                btn: '🍎 2. Táplálkozás',
+                badge: '2. életjelenség',
+                title: '🍎 Táplálkozás',
+                desc: 'Az élőlények táplálékot vesznek fel, mert ebből nyerik az energiát a mozgáshoz, a növekedéshez és az életben maradáshoz.',
+                animals: 'A nyúl növényeket (répát, füvet) eszik, a róka más állatokra vadászik, a medve pedig mindenevő (bogyót és halat is eszik).',
+                plants: 'A zöld növények nem „esznek” szájjal: gyökerükkel vizet és ásványi sókat szívnak fel a talajból, levelükkel pedig a napfény segítségével saját cukrot készítenek!',
+                tip: '💡 A növények az egyedüli élőlények, amelyek maguk állítják elő a táplálékukat napfényből, vízből és levegőből!',
+                svg: `
+                    <rect x="0" y="0" width="320" height="200" fill="#fffbeb"/>
+                    <rect x="0" y="150" width="320" height="50" fill="#92400e"/>
+                    <rect x="0" y="144" width="320" height="10" fill="#4ade80"/>
+                    <!-- Nap -->
+                    <circle cx="275" cy="36" r="20" fill="#fde047" stroke="#f59e0b" stroke-width="3" class="anim-sun"/>
+                    <line x1="255" y1="54" x2="230" y2="85" stroke="#f59e0b" stroke-width="3" stroke-dasharray="5 4"/>
+                    <!-- Növény gyökerekkel és tápanyagpontokkal -->
+                    <path d="M225 148 L225 82" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+                    <ellipse cx="206" cy="108" rx="18" ry="8" fill="#22c55e" transform="rotate(-25 206 108)"/>
+                    <ellipse cx="244" cy="102" rx="18" ry="8" fill="#22c55e" transform="rotate(25 244 102)"/>
+                    <circle cx="225" cy="74" r="14" fill="#f43f5e"/>
+                    <!-- Gyökerek -->
+                    <path d="M225 148 Q210 165 198 182 M225 148 Q226 170 228 186 M225 148 Q242 166 254 182" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="208" cy="170" r="4" fill="#38bdf8" class="anim-bubble-1"/>
+                    <circle cx="226" cy="175" r="4" fill="#fbbf24" class="anim-bubble-2"/>
+                    <circle cx="242" cy="168" r="4" fill="#38bdf8" class="anim-bubble-3"/>
+                    <!-- Répát evő nyuszi -->
+                    <ellipse cx="82" cy="126" rx="26" ry="20" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+                    <circle cx="104" cy="108" r="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+                    <ellipse cx="98" cy="83" rx="4.5" ry="13" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+                    <ellipse cx="109" cy="84" rx="4.5" ry="13" fill="#fecdd3" stroke="#64748b" stroke-width="2"/>
+                    <circle cx="110" cy="105" r="2.3" fill="#0f172a"/>
+                    <!-- Répa -->
+                    <polygon points="116,115 144,109 144,121" fill="#f97316" stroke="#c2410c" stroke-width="1.8"/>
+                    <path d="M144 115 L154 108 M144 115 L155 115 M144 115 L154 122" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>
+                    <text x="160" y="192" text-anchor="middle" font-size="12" font-weight="900" fill="#fef3c7">Nyuszi répát eszik • A gyökér vizet és ásványi anyagot szív fel!</text>
+                `
+            },
+            {
+                id: 'legzes',
+                btn: '🫁 3. Légzés',
+                badge: '3. életjelenség',
+                title: '🫁 Légzés',
+                desc: 'Minden élőlény lélegzik: oxigént vesz fel a környezetéből, és szén-dioxidot ad le. Légzés nélkül perceken belül elpusztulnának.',
+                animals: 'Az ember, a kutya és a madarak tüdővel lélegeznek a levegőből; a halak kopoltyúval veszik fel a vízben oldott oxigént; a rovarok légcsövekkel.',
+                plants: 'A növények levelein parányi, szabad szemmel láthatatlan légzőnyílások vannak – ezeken át „lélegeznek” éjjel és nappal!',
+                tip: '💡 A halak sem levegő nélkül élnek: a vízben oldott levegőt (oxigént) szűrik ki a kopoltyújukkal!',
+                svg: `
+                    <rect x="0" y="0" width="320" height="200" fill="#ecfeff"/>
+                    <!-- Fenti levegő + levél -->
+                    <path d="M20 42 Q50 32 82 42 T145 42" fill="none" stroke="#0ea5e9" stroke-width="3" class="anim-breeze"/>
+                    <g transform="translate(220,25)">
+                        <path d="M15 50 Q45 5 80 28 Q58 68 15 50 Z" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>
+                        <line x1="15" y1="50" x2="65" y2="30" stroke="#14532d" stroke-width="2"/>
+                        <text x="48" y="80" text-anchor="middle" font-size="11" font-weight="900" fill="#065f46">Levél légzőnyílásai</text>
+                    </g>
+                    <circle cx="215" cy="48" r="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                    <text x="215" y="52" text-anchor="middle" font-size="10" font-weight="900" fill="#1e40af">O₂</text>
+                    <!-- Víz alatti rész + hal -->
+                    <rect x="0" y="110" width="320" height="90" fill="#38bdf8" opacity="0.35"/>
+                    <line x1="0" y1="110" x2="320" y2="110" stroke="#0284c7" stroke-width="3" class="anim-water"/>
+                    <g transform="translate(95,148)">
+                        <ellipse cx="42" cy="8" rx="34" ry="17" fill="#f97316" stroke="#c2410c" stroke-width="2.5"/>
+                        <polygon points="8,8 -10,-6 -10,22" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+                        <path d="M50 -3 Q44 8 50 19" fill="none" stroke="#7c2d12" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="62" cy="4" r="3" fill="#0f172a"/>
+                    </g>
+                    <!-- Buborékok -->
+                    <circle cx="145" cy="132" r="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" class="anim-bubble-1"/>
+                    <circle cx="155" cy="126" r="5" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" class="anim-bubble-2"/>
+                    <circle cx="142" cy="120" r="3.5" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" class="anim-bubble-3"/>
+                    <!-- Nyuszi orra levegővel -->
+                    <text x="60" y="88" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">💨 Friss O₂</text>
+                    <text x="160" y="190" text-anchor="middle" font-size="12" font-weight="900" fill="#0c4a6e">A hal kopoltyúval, a növény levéllel lélegzik!</text>
+                `
+            },
+            {
+                id: 'szaporodas',
+                btn: '🐣 4. Szaporodás',
+                badge: '4. életjelenség',
+                title: '🐣 Szaporodás',
+                desc: 'Az élőlények utódokat hoznak létre, amelyek hasonlítanak a szüleikre. Így marad fenn minden faj a Földön!',
+                animals: 'Egyes állatok tojással szaporodnak (pl. madarak, halak, hüllők), az emlősök pedig eleven utódokat hoznak világra és tejjel táplálják őket.',
+                plants: 'A növények többsége virágokból fejlődő magvakkal szaporodik (pl. makk, napraforgómag, bab), vagy hagymával, gumóval, indával.',
+                tip: '💡 Ha egy élőlényfaj egyáltalán nem szaporodna, néhány évtized alatt teljesen kihalna a Földről!',
+                svg: `
+                    <rect x="0" y="0" width="320" height="200" fill="#fefce8"/>
+                    <rect x="0" y="155" width="320" height="45" fill="#86efac"/>
+                    <!-- Madárfészek tojásokkal és kiscsibével -->
+                    <path d="M40 132 Q85 162 130 132 Q122 152 85 154 Q48 152 40 132 Z" fill="#92400e" stroke="#78350f" stroke-width="2.5"/>
+                    <ellipse cx="66" cy="130" rx="10" ry="13" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                    <circle cx="96" cy="126" r="14" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+                    <circle cx="101" cy="122" r="2.2" fill="#0f172a"/>
+                    <polygon points="110,124 118,127 110,130" fill="#f97316"/>
+                    <text x="85" y="102" text-anchor="middle" font-size="12" font-weight="900" fill="#92400e">Tojás & Kiscsibe</text>
+                    <!-- Virág -> mag -> kis növény -->
+                    <line x1="205" y1="156" x2="205" y2="85" stroke="#15803d" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="205" cy="75" r="18" fill="#f472b6" stroke="#db2777" stroke-width="2"/>
+                    <circle cx="205" cy="75" r="7" fill="#fde047"/>
+                    <!-- Lehulló mag nyíllal -->
+                    <path d="M225 90 Q245 108 250 132" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4 4"/>
+                    <ellipse cx="252" cy="146" rx="6" ry="4" fill="#78350f"/>
+                    <!-- Kis csíra -->
+                    <path d="M275 156 L275 130" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
+                    <ellipse cx="268" cy="133" rx="8" ry="4.5" fill="#4ade80" transform="rotate(-25 268 133)"/>
+                    <ellipse cx="282" cy="133" rx="8" ry="4.5" fill="#4ade80" transform="rotate(25 282 133)"/>
+                    <text x="242" y="50" text-anchor="middle" font-size="12" font-weight="900" fill="#166534">Magból új növény!</text>
+                    <text x="160" y="186" text-anchor="middle" font-size="12" font-weight="900" fill="#14532d">Minden élőlény utódokat hoz létre!</text>
+                `
+            },
+            {
+                id: 'novekedes',
+                btn: '📏 5. Növekedés',
+                badge: '5. életjelenség',
+                title: '📏 Növekedés (és fejlődés)',
+                desc: 'Az élőlények életük során növekednek: nagyobbak és nehezebbek lesznek, testük pedig folyamatosan fejlődik, átalakul.',
+                animals: 'A pici kiscica nagy macskává, a kiscsibe tyúkká, az ebihal békává, a hernyó pedig pillangóvá fejlődik!',
+                plants: 'Az apró babszem vagy makk kicsírázik, előbb zsenge palánta lesz belőle, később pedig akár egy hatalmas, magas tölgyfa!',
+                tip: '💡 Gondolj a babzsákra vagy a kiscipődre: te is minden évben kinövöd a tavalyi ruháidat, mert növekszel!',
+                svg: `
+                    <rect x="0" y="0" width="320" height="200" fill="#f0f9ff"/>
+                    <rect x="0" y="154" width="320" height="46" fill="#92400e"/>
+                    <rect x="0" y="148" width="320" height="8" fill="#4ade80"/>
+                    <!-- 1. Mag -->
+                    <ellipse cx="44" cy="144" rx="8" ry="6" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
+                    <text x="44" y="172" text-anchor="middle" font-size="11" font-weight="900" fill="#fef3c7">1. Mag</text>
+                    <!-- 2. Csíra -->
+                    <path d="M110 150 L110 124" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
+                    <ellipse cx="104" cy="126" rx="7" ry="4" fill="#4ade80" transform="rotate(-25 104 126)"/>
+                    <text x="110" y="172" text-anchor="middle" font-size="11" font-weight="900" fill="#fef3c7">2. Csíra</text>
+                    <!-- 3. Palánta -->
+                    <path d="M180 150 L180 94" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round"/>
+                    <ellipse cx="168" cy="116" rx="12" ry="6" fill="#22c55e" transform="rotate(-25 168 116)"/>
+                    <ellipse cx="192" cy="108" rx="12" ry="6" fill="#22c55e" transform="rotate(25 192 108)"/>
+                    <text x="180" y="172" text-anchor="middle" font-size="11" font-weight="900" fill="#fef3c7">3. Palánta</text>
+                    <!-- 4. Nagy virágzó növény -->
+                    <g class="anim-grow">
+                        <path d="M265 150 L265 56" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
+                        <ellipse cx="249" cy="112" rx="16" ry="7" fill="#16a34a" transform="rotate(-25 249 112)"/>
+                        <ellipse cx="281" cy="96" rx="16" ry="7" fill="#16a34a" transform="rotate(25 281 96)"/>
+                        <circle cx="265" cy="48" r="18" fill="#facc15" stroke="#eab308" stroke-width="2.5"/>
+                        <circle cx="265" cy="48" r="8" fill="#78350f"/>
+                    </g>
+                    <text x="265" y="172" text-anchor="middle" font-size="11" font-weight="900" fill="#fef3c7">4. Nagy növény</text>
+                    <!-- Növekedési vonal -->
+                    <line x1="40" y1="90" x2="225" y2="38" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5 4"/>
+                    <polygon points="228,37 217,36 221,45" fill="#0284c7"/>
+                    <text x="115" y="45" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">Mag → Csíra → Palánta → Virág!</text>
+                `
+            }
+        ];
+
+        let currentPhenomenon = 0;
+        let visitedPhenomena = new Set([0]);
+
+        function selectPhenomenon(idx) {
+            playTone('click');
+            currentPhenomenon = idx;
+            if (!visitedPhenomena.has(idx)) {
+                visitedPhenomena.add(idx);
+                addStars(1);
+                if (visitedPhenomena.size === PHENOMENA.length && typeof confetti === 'function') {
+                    confetti({ particleCount: 55, spread: 65, origin: { y: 0.65 } });
+                }
+            }
+            renderPhenomenon();
+        }
+
+        function renderPhenomenon() {
+            const btnContainer = document.getElementById('phenomenaButtons');
+            btnContainer.innerHTML = PHENOMENA.map((p, i) => {
+                const active = i === currentPhenomenon;
+                const seen = visitedPhenomena.has(i);
+                return `
+                    <button onclick="selectPhenomenon(${i})" class="bouncy-btn p-2.5 rounded-2xl border-2 font-black text-xs sm:text-sm text-center transition ${active ? 'bg-emerald-600 text-white border-emerald-700 shadow-md' : (seen ? 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100' : 'bg-white text-slate-700 border-slate-200 hover:bg-emerald-50')}">
+                        ${p.btn} ${seen && !active ? '✓' : ''}
+                    </button>
+                `;
+            }).join('');
+
+            const p = PHENOMENA[currentPhenomenon];
+            const prevIdx = (currentPhenomenon + PHENOMENA.length - 1) % PHENOMENA.length;
+            const nextIdx = (currentPhenomenon + 1) % PHENOMENA.length;
+
+            document.getElementById('phenomenaProgressBadge').textContent = `Felfedezve: ${visitedPhenomena.size} / ${PHENOMENA.length}`;
+            document.getElementById('phenomenonSvg').innerHTML = p.svg;
+            document.getElementById('phenomenonDetail').innerHTML = `
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-emerald-600 text-white font-black text-xs">${p.badge}</span>
+                    <h3 class="text-xl sm:text-2xl font-black text-slate-800">${p.title}</h3>
+                </div>
+                <p class="text-xs sm:text-base font-bold text-slate-700 leading-relaxed">${p.desc}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3">
+                        <div class="font-black text-sky-900 text-xs mb-1">🐾 Állatoknál</div>
+                        <div class="text-xs font-bold text-slate-700 leading-snug">${p.animals}</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+                        <div class="font-black text-emerald-900 text-xs mb-1">🌿 Növényeknél</div>
+                        <div class="text-xs font-bold text-slate-700 leading-snug">${p.plants}</div>
+                    </div>
+                </div>
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 text-xs sm:text-sm font-extrabold text-amber-950">
+                    ${p.tip}
+                </div>
+                <div class="flex justify-between items-center pt-1">
+                    <button onclick="selectPhenomenon(${prevIdx})" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 font-extrabold text-xs text-slate-700">
+                        ⬅️ Előző
+                    </button>
+                    <button onclick="selectPhenomenon(${nextIdx})" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 font-extrabold text-xs text-white shadow">
+                        Következő ➡️
+                    </button>
+                </div>
+            `;
+        }
+
+        // =====================================================
+        // 2. FÜL: ÉLETKÖRÜLMÉNYEK ÉLŐHELY-LABOR SZIMULÁTOR
+        // =====================================================
+        const habitatState = {
+            water: true,
+            light: true,
+            air: true,
+            food: true,
+            temp: 'ideal' // 'cold' | 'ideal' | 'hot'
+        };
+        const testedExperiments = new Set();
+
+        function markExperiment(key) {
+            if (!testedExperiments.has(key)) {
+                testedExperiments.add(key);
+                addStars(1);
+                if (testedExperiments.size === 5 && typeof confetti === 'function') {
+                    confetti({ particleCount: 65, spread: 70, origin: { y: 0.6 } });
+                }
+            }
+        }
+
+        function toggleCondition(key) {
+            playTone('click');
+            habitatState[key] = !habitatState[key];
+            if (!habitatState[key]) {
+                markExperiment(key);
+            }
+            renderHabitat();
+        }
+
+        function setTemperature(mode) {
+            playTone('click');
+            habitatState.temp = mode;
+            if (mode !== 'ideal') {
+                markExperiment('temp');
+            }
+            renderHabitat();
+        }
+
+        function resetHabitat() {
+            playTone('click');
+            habitatState.water = true;
+            habitatState.light = true;
+            habitatState.air = true;
+            habitatState.food = true;
+            habitatState.temp = 'ideal';
+            renderHabitat();
+        }
+
+        function renderHabitat() {
+            const { water, light, air, food, temp } = habitatState;
+
+            // Vezérlőgombok frissítése
+            const wBtn = document.getElementById('ctrl-water');
+            wBtn.textContent = water ? 'Van víz ✅' : 'Nincs víz (szárazság) ❌';
+            wBtn.className = `bouncy-btn w-full py-2 px-2.5 rounded-xl font-black text-xs shadow ${water ? 'bg-sky-600 text-white' : 'bg-rose-600 text-white'}`;
+
+            const lBtn = document.getElementById('ctrl-light');
+            lBtn.textContent = light ? 'Van napfény ✅' : 'Teljes sötétség ❌';
+            lBtn.className = `bouncy-btn w-full py-2 px-2.5 rounded-xl font-black text-xs shadow ${light ? 'bg-amber-400 text-slate-900' : 'bg-slate-800 text-white'}`;
+
+            const aBtn = document.getElementById('ctrl-air');
+            aBtn.textContent = air ? 'Friss levegő ✅' : 'Nincs levegő (búra) ❌';
+            aBtn.className = `bouncy-btn w-full py-2 px-2.5 rounded-xl font-black text-xs shadow ${air ? 'bg-teal-600 text-white' : 'bg-rose-600 text-white'}`;
+
+            const fBtn = document.getElementById('ctrl-food');
+            fBtn.textContent = food ? 'Van táplálék ✅' : 'Nincs táplálék ❌';
+            fBtn.className = `bouncy-btn w-full py-2 px-2.5 rounded-xl font-black text-xs shadow ${food ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}`;
+
+            document.getElementById('ctrl-temp-cold').className = temp === 'cold'
+                ? 'py-1.5 px-1 rounded-lg font-black text-[11px] bg-sky-600 text-white shadow'
+                : 'py-1.5 px-1 rounded-lg font-black text-[11px] bg-white text-sky-700 border border-sky-200';
+            document.getElementById('ctrl-temp-ideal').className = temp === 'ideal'
+                ? 'py-1.5 px-1 rounded-lg font-black text-[11px] bg-emerald-600 text-white shadow'
+                : 'py-1.5 px-1 rounded-lg font-black text-[11px] bg-white text-emerald-700 border border-emerald-200';
+            document.getElementById('ctrl-temp-hot').className = temp === 'hot'
+                ? 'py-1.5 px-1 rounded-lg font-black text-[11px] bg-rose-600 text-white shadow'
+                : 'py-1.5 px-1 rounded-lg font-black text-[11px] bg-white text-rose-700 border border-rose-200';
+
+            document.getElementById('conditionsProgressBadge').textContent = `Kipróbált kísérletek: ${testedExperiments.size} / 5`;
+
+            // Vizuális állapot meghatározása
+            const isIdeal = water && light && air && food && temp === 'ideal';
+            const plantStruggling = !water || !light || !air || !food || temp !== 'ideal';
+
+            let skyTop = '#38bdf8';
+            let skyBottom = '#e0f2fe';
+            if (!light) {
+                skyTop = '#0f172a';
+                skyBottom = '#1e293b';
+            } else if (temp === 'cold') {
+                skyTop = '#7dd3fc';
+                skyBottom = '#f0f9ff';
+            } else if (temp === 'hot') {
+                skyTop = '#fb923c';
+                skyBottom = '#fef08a';
+            }
+
+            let meadowFill = '#4ade80';
+            let soilFill = '#78350f';
+            if (!water) {
+                meadowFill = '#d6d3d1';
+                soilFill = '#a8a29e';
+            } else if (temp === 'cold') {
+                meadowFill = '#e0f2fe';
+            } else if (!light) {
+                meadowFill = '#166534';
+            }
+
+            const stemColor = !light ? '#d9f99d' : (!water || temp === 'hot' ? '#a3a352' : '#15803d');
+            const leafColor = !light ? '#ecfccb' : (!water || temp === 'hot' ? '#ca8a04' : '#22c55e');
+            const petalColor = !light ? '#fef9c3' : (!water ? '#d97706' : '#facc15');
+            const plantTransform = !water || temp === 'hot'
+                ? 'translate(220,175) rotate(24)'
+                : (!light ? 'translate(220,175) rotate(-14)' : 'translate(220,175)');
+
+            let bunnyMoodLabel = '😊 Boldog és egészséges!';
+            if (!air) bunnyMoodLabel = '😵 Levegőre van szükségem!';
+            else if (!water) bunnyMoodLabel = '🥵 Nagyon szomjas vagyok!';
+            else if (temp === 'cold') bunnyMoodLabel = '🥶 Brrr, megfagyok!';
+            else if (temp === 'hot') bunnyMoodLabel = '🥵 Túl nagy a forróság!';
+            else if (!food) bunnyMoodLabel = '🥺 Éhes vagyok!';
+            else if (!light) bunnyMoodLabel = '😴 Sötét van, nem látok!';
+
+            const svg = `
+                <defs>
+                    <linearGradient id="habSkyGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="${skyTop}"/>
+                        <stop offset="100%" stop-color="${skyBottom}"/>
+                    </linearGradient>
+                </defs>
+                <!-- Égbolt -->
+                <rect x="0" y="0" width="800" height="320" fill="url(#habSkyGrad)"/>
+
+                <!-- Nap vagy Éjszakai Hold -->
+                ${light ? `
+                    <g class="anim-sun">
+                        <circle cx="115" cy="72" r="${temp === 'hot' ? 46 : 36}" fill="${temp === 'hot' ? '#ef4444' : '#fde047'}" stroke="${temp === 'hot' ? '#b91c1c' : '#f59e0b'}" stroke-width="4"/>
+                        <text x="115" y="82" text-anchor="middle" font-size="28">${temp === 'hot' ? '🔥' : '☀️'}</text>
+                    </g>
+                ` : `
+                    <g>
+                        <circle cx="115" cy="72" r="28" fill="#fef08a"/>
+                        <circle cx="128" cy="64" r="24" fill="${skyTop}"/>
+                        <circle cx="240" cy="48" r="2.5" fill="#fde047"/><circle cx="380" cy="65" r="2" fill="#fde047"/>
+                        <circle cx="540" cy="40" r="2.5" fill="#fde047"/><circle cx="690" cy="70" r="2" fill="#fde047"/>
+                    </g>
+                `}
+
+                <!-- Levegő áramlása (szellő) -->
+                ${air ? `
+                    <g>
+                        <path d="M210 62 Q270 46 330 62 T450 62" fill="none" stroke="${light ? '#ffffff' : '#94a3b8'}" stroke-width="3.5" class="anim-breeze"/>
+                        <path d="M470 86 Q530 70 590 86 T710 86" fill="none" stroke="${light ? '#ffffff' : '#94a3b8'}" stroke-width="3.5" class="anim-breeze"/>
+                    </g>
+                ` : ''}
+
+                <!-- Hőhullámok ha túl forró -->
+                ${temp === 'hot' ? `
+                    <g class="anim-heat">
+                        <path d="M320 190 Q330 175 320 160" fill="none" stroke="#dc2626" stroke-width="3"/>
+                        <path d="M520 195 Q530 180 520 165" fill="none" stroke="#dc2626" stroke-width="3"/>
+                        <path d="M660 188 Q670 173 660 158" fill="none" stroke="#dc2626" stroke-width="3"/>
+                    </g>
+                ` : ''}
+
+                <!-- Hópelyhek ha túl hideg -->
+                ${temp === 'cold' ? `
+                    <g fill="#ffffff" font-size="22">
+                        <text x="190" y="90" class="anim-snow-1">❄️</text>
+                        <text x="360" y="75" class="anim-snow-2">❄️</text>
+                        <text x="540" y="95" class="anim-snow-3">❄️</text>
+                        <text x="690" y="80" class="anim-snow-1">❄️</text>
+                    </g>
+                ` : ''}
+
+                <!-- Rét és Talaj -->
+                <rect x="0" y="220" width="800" height="100" fill="${soilFill}"/>
+                <path d="M0 220 Q200 202 400 220 T800 220 L800 250 L0 250 Z" fill="${meadowFill}"/>
+
+                <!-- Patak / Víz -->
+                ${water ? `
+                    <g>
+                        <path d="M565 222 Q615 245 595 275 Q575 300 635 320 L740 320 Q680 295 690 265 Q700 238 655 218 Z" fill="#0ea5e9" stroke="#0284c7" stroke-width="3"/>
+                        <path d="M615 245 Q640 255 625 275" fill="none" stroke="#bae6fd" stroke-width="3" stroke-linecap="round" class="anim-water"/>
+                        <text x="645" y="290" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">💧 Friss víz</text>
+                    </g>
+                ` : `
+                    <g>
+                        <path d="M565 222 Q615 245 595 275 Q575 300 635 320 L740 320 Q680 295 690 265 Q700 238 655 218 Z" fill="#d6d3d1" stroke="#78716c" stroke-width="2.5"/>
+                        <path d="M605 245 L635 262 L615 285 M650 245 L670 268" fill="none" stroke="#57534e" stroke-width="2.5"/>
+                        <text x="645" y="292" text-anchor="middle" font-size="12" font-weight="900" fill="#44403c">Kiszáradt meder!</text>
+                    </g>
+                `}
+
+                <!-- Táplálék a nyuszinak (répák) és ásványi anyagok a talajban -->
+                ${food ? `
+                    <g>
+                        <circle cx="195" cy="275" r="4" fill="#fbbf24"/><circle cx="220" cy="290" r="4" fill="#fbbf24"/><circle cx="245" cy="272" r="4" fill="#fbbf24"/>
+                        <polygon points="480,248 518,240 518,256" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
+                        <path d="M518 248 L528 242 M518 248 L530 248 M518 248 L528 254" stroke="#16a34a" stroke-width="2.5"/>
+                        <text x="505" y="274" text-anchor="middle" font-size="12" font-weight="900" fill="#fef3c7">🥕 Táplálék</text>
+                    </g>
+                ` : `
+                    <text x="495" y="258" text-anchor="middle" font-size="12" font-weight="900" fill="#fecaca">🚫 Nincs táplálék!</text>
+                `}
+
+                <!-- Növény (Napraforgó) -->
+                <g transform="${plantTransform}">
+                    <!-- Gyökerek -->
+                    <path d="M0 55 Q-14 78 -24 95 M0 55 Q2 82 4 100 M0 55 Q18 76 28 94" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Szár és levelek -->
+                    <path d="M0 55 L0 -32" stroke="${stemColor}" stroke-width="8" stroke-linecap="round"/>
+                    <ellipse cx="-20" cy="14" rx="18" ry="8" fill="${leafColor}" transform="rotate(-25 -20 14)"/>
+                    <ellipse cx="20" cy="2" rx="18" ry="8" fill="${leafColor}" transform="rotate(25 20 2)"/>
+                    <!-- Virágfej -->
+                    <g transform="translate(0,-40)">
+                        <circle cx="0" cy="-16" r="9" fill="${petalColor}"/><circle cx="15" cy="-5" r="9" fill="${petalColor}"/>
+                        <circle cx="10" cy="14" r="9" fill="${petalColor}"/><circle cx="-10" cy="14" r="9" fill="${petalColor}"/>
+                        <circle cx="-15" cy="-5" r="9" fill="${petalColor}"/>
+                        <circle cx="0" cy="0" r="12" fill="#78350f"/>
+                        ${plantStruggling ? `<text x="0" y="4" text-anchor="middle" font-size="12">😟</text>` : `<text x="0" y="4" text-anchor="middle" font-size="12">😊</text>`}
+                    </g>
+                </g>
+
+                <!-- Nyuszi -->
+                <g transform="translate(405,212)" class="${isIdeal ? 'anim-hop' : ''}">
+                    <ellipse cx="0" cy="12" rx="30" ry="22" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+                    <circle cx="24" cy="-8" r="17" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+                    <ellipse cx="18" cy="-35" rx="5" ry="15" fill="#f8fafc" stroke="#475569" stroke-width="2" transform="rotate(${plantStruggling ? '-35' : '-8'} 18 -35)"/>
+                    <ellipse cx="29" cy="-35" rx="5" ry="15" fill="#fecdd3" stroke="#475569" stroke-width="2" transform="rotate(${plantStruggling ? '35' : '8'} 29 -35)"/>
+                    <circle cx="30" cy="-11" r="2.5" fill="#0f172a"/>
+                    <circle cx="39" cy="-6" r="3" fill="#fb7185"/>
+                    <circle cx="-28" cy="10" r="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+                    <rect x="-55" y="-76" width="175" height="24" rx="12" fill="#ffffff" opacity="0.92" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="32" y="-60" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e293b">${bunnyMoodLabel}</text>
+                </g>
+
+                <!-- Pillangó (ideális esetben boldogan repked) -->
+                ${isIdeal ? `
+                    <g transform="translate(310,95)" class="anim-float">
+                        <path d="M0 0 C-18 -18, -32 0, -10 12 C-24 22, -8 32, 0 14" fill="#ec4899" stroke="#be185d" stroke-width="2"/>
+                        <path d="M2 0 C20 -18, 34 0, 12 12 C26 22, 10 32, 2 14" fill="#f472b6" stroke="#be185d" stroke-width="2"/>
+                        <line x1="1" y1="-3" x2="1" y2="18" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+                ` : ''}
+
+                <!-- Légmentes búra ha nincs levegő -->
+                ${!air ? `
+                    <g>
+                        <path d="M135 250 A275 215 0 0 1 685 250 Z" fill="#94a3b8" fill-opacity="0.22" stroke="#e11d48" stroke-width="4" stroke-dasharray="10 6"/>
+                        <rect x="295" y="18" width="210" height="32" rx="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5"/>
+                        <text x="400" y="39" text-anchor="middle" font-size="13" font-weight="900" fill="#9f1239">🚫🌬️ Légmentes búra (Nincs levegő!)</text>
+                    </g>
+                ` : ''}
+            `;
+            document.getElementById('habitatSvg').innerHTML = svg;
+
+            // Dinamikus magyarázó doboz
+            const issues = [];
+            if (!water) issues.push('💧 <strong>Víz hiánya:</strong> A patak kiszáradt, a növény hervad, a nyuszi szomjazik. Víz nélkül minden élőlény kiszárad.');
+            if (!light) issues.push('☀️ <strong>Fény hiánya:</strong> Sötétben a zöld növény megsápad, mert nem tud táplálékot készíteni napfény nélkül, az állatok pedig nem látnak.');
+            if (!air) issues.push('🌬️ <strong>Levegő hiánya:</strong> Zárt búra alatt nincs oxigén, így sem az állatok, sem a növények nem tudnak lélegezni!');
+            if (!food) issues.push('🍎 <strong>Táplálék hiánya:</strong> Táplálék nélkül az élőlények legyengülnek, nem tudnak mozogni és növekedni.');
+            if (temp === 'cold') issues.push('❄️ <strong>Túl hideg (-20 °C):</strong> A fagyban a víz megfagy, a növények és a nyuszi dideregnek – a legtöbb élőlény elpusztulna.');
+            if (temp === 'hot') issues.push('🔥 <strong>Túl forró (55 °C):</strong> A perzselő hőségben a növény lekonyul, az állatok hőgutát kapnak.');
+
+            const box = document.getElementById('habitatStatusBox');
+            if (issues.length === 0) {
+                box.className = 'rounded-2xl p-4 sm:p-5 border-2 bg-emerald-50 border-emerald-300 text-emerald-950';
+                box.innerHTML = `
+                    <div class="font-black text-base mb-1">🌟 Ideális élőhely! Mind az 5 életkörülmény biztosított!</div>
+                    <p class="text-xs sm:text-sm font-bold">
+                        Van <strong>víz</strong>, <strong>napfény</strong>, friss <strong>levegő</strong>, bőséges <strong>táplálék</strong> és <strong>megfelelő hőmérséklet (22 °C)</strong>. A virág virul, a nyuszi ugrándozik, a pillangó vidáman repked!
+                    </p>
+                `;
+            } else {
+                box.className = 'rounded-2xl p-4 sm:p-5 border-2 bg-rose-50 border-rose-300 text-rose-950';
+                box.innerHTML = `
+                    <div class="font-black text-base mb-1.5">⚠️ Veszélyben az élőlények! (${issues.length} hiányzó vagy rossz életkörülmény)</div>
+                    <ul class="space-y-1 text-xs sm:text-sm font-bold">
+                        ${issues.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                `;
+            }
+        }
+
+        // =====================================================
+        // 3. FÜL: 3 KÁRTYAZÁROLT GYAKORLÓ JÁTÉK
+        // =====================================================
+
+        // 1. JÁTÉK: Életkörülmény vagy Életjelenség? (12 kártya)
+        const GAME1_ITEMS = [
+            { emoji: '💧', text: 'Víz', cat: 'condition', exp: 'A víz életkörülmény: az élőlényeknek szükségük van rá az élethez.' },
+            { emoji: '🏃', text: 'Mozgás', cat: 'phenomenon', exp: 'A mozgás életjelenség: ezt az élőlények végzik (pl. futás, repülés, fény felé fordulás).' },
+            { emoji: '🌡️', text: 'Megfelelő hőmérséklet', cat: 'condition', exp: 'A megfelelő hőmérséklet életkörülmény, ami kívülről biztosítja az élet feltételét.' },
+            { emoji: '🐣', text: 'Szaporodás', cat: 'phenomenon', exp: 'A szaporodás életjelenség: az élőlények utódokat hoznak létre.' },
+            { emoji: '☀️', text: 'Fény', cat: 'condition', exp: 'A fény életkörülmény: különösen a növények táplálékkészítéséhez és az állatok tájékozódásához kell.' },
+            { emoji: '📏', text: 'Növekedés', cat: 'phenomenon', exp: 'A növekedés életjelenség: az élőlények egyre nagyobbak és fejlettebbek lesznek.' },
+            { emoji: '🌬️', text: 'Levegő', cat: 'condition', exp: 'A levegő életkörülmény: ebből vesszük fel a légzéshez az oxigént.' },
+            { emoji: '🍎', text: 'Táplálkozás', cat: 'phenomenon', exp: 'A táplálkozás életjelenség (az élőlény cselekvése), míg maga a táplálék az életkörülmény!' },
+            { emoji: '🫁', text: 'Légzés', cat: 'phenomenon', exp: 'A légzés életjelenség: minden élőlény oxigént vesz fel.' },
+            { emoji: '🥗', text: 'Táplálék', cat: 'condition', exp: 'A táplálék életkörülmény: erre van szükségük az élőlényeknek a táplálkozáshoz.' },
+            { emoji: '🌻', text: 'A napraforgó a Nap felé fordul', cat: 'phenomenon', exp: 'Ez a növények mozgása, tehát életjelenség!' },
+            { emoji: '🌱', text: 'A babszem palántává cseperedik', cat: 'phenomenon', exp: 'Ez a növekedés, tehát életjelenség!' }
+        ];
+        let game1Idx = 0;
+        let game1Locked = false;
+
+        function renderGame1() {
+            game1Locked = false;
+            const item = GAME1_ITEMS[game1Idx];
+            document.getElementById('game1Counter').textContent = `Kártya: ${game1Idx + 1} / ${GAME1_ITEMS.length}`;
+            document.getElementById('game1Emoji').textContent = item.emoji;
+            document.getElementById('game1Prompt').textContent = item.text;
+            document.getElementById('game1Feedback').classList.add('hidden');
+            document.getElementById('game1NextBtn').classList.add('hidden');
+            document.getElementById('g1BtnPhenom').disabled = false;
+            document.getElementById('g1BtnCond').disabled = false;
+        }
+
+        function answerGame1(choice) {
+            if (game1Locked) return;
+            const item = GAME1_ITEMS[game1Idx];
+            const fb = document.getElementById('game1Feedback');
+            fb.classList.remove('hidden');
+            if (choice === item.cat) {
+                game1Locked = true;
+                document.getElementById('g1BtnPhenom').disabled = true;
+                document.getElementById('g1BtnCond').disabled = true;
+                addStars(1);
+                fb.className = 'p-3.5 rounded-2xl text-center font-black text-xs sm:text-sm mb-3 bg-emerald-100 text-emerald-950 border-2 border-emerald-300';
+                fb.textContent = `✅ Szuper! (+1 ⭐) ${item.exp}`;
+                document.getElementById('game1NextBtn').classList.remove('hidden');
+            } else {
+                playTone('error');
+                fb.className = 'p-3.5 rounded-2xl text-center font-black text-xs sm:text-sm mb-3 bg-rose-100 text-rose-950 border-2 border-rose-300';
+                fb.textContent = '❌ Gondold át! Az élőlény CSINÁLJA (életjelenség), vagy SZÜKSÉGE VAN RÁ (életkörülmény)? Próbáld újra!';
+            }
+        }
+
+        function nextGame1() {
+            playTone('click');
+            game1Idx = (game1Idx + 1) % GAME1_ITEMS.length;
+            renderGame1();
+        }
+
+        // 2. Játék: Melyik életjelenséget látod? (10 példa)
+        const PHENOM_OPTIONS = [
+            { id: 'mozgas', label: '🏃 Mozgás' },
+            { id: 'taplalkozas', label: '🍎 Táplálkozás' },
+            { id: 'legzes', label: '🫁 Légzés' },
+            { id: 'szaporodas', label: '🐣 Szaporodás' },
+            { id: 'novekedes', label: '📏 Növekedés' }
+        ];
+        const GAME2_ITEMS = [
+            { emoji: '🌻', prompt: 'A napraforgó feje egész nap követi a Napot az égen.', ans: 'mozgas', exp: 'A növény a fény felé fordul – ez bizony mozgás!' },
+            { emoji: '🐇', prompt: 'A mezei nyúl friss répát és zöld leveleket rágcsál.', ans: 'taplalkozas', exp: 'Táplálékot vesz fel az energiához – ez a táplálkozás!' },
+            { emoji: '🐟', prompt: 'A ponty a kopoltyúján keresztül veszi fel a vízben oldott oxigént.', ans: 'legzes', exp: 'Az oxigén felvétele a légzés (a halak kopoltyúval lélegeznek)!' },
+            { emoji: '🐣', prompt: 'A kotlós kikölti a tojásokat, és kis sárga csibék kelnek ki.', ans: 'szaporodas', exp: 'Új utódok jönnek létre – ez a szaporodás!' },
+            { emoji: '🐶', prompt: 'A pici kölyökkutya egy év alatt nagy kutyává cseperedik.', ans: 'novekedes', exp: 'Nagyobb és nehezebb lesz – ez a növekedés!' },
+            { emoji: '🌳', prompt: 'A tölgyfa gyökerei vizet és ásványi anyagokat szívnak fel a talajból.', ans: 'taplalkozas', exp: 'A növények így veszik fel a tápanyagok egy részét – ez a táplálkozás!' },
+            { emoji: '🦋', prompt: 'A citromlepke egyik virágról a másikra repül a réten.', ans: 'mozgas', exp: 'Helyet változtat a szárnyaival – ez a mozgás!' },
+            { emoji: '🍃', prompt: 'A növény levele a parányi légzőnyílásokon keresztül veszi fel a levegőt.', ans: 'legzes', exp: 'A növények a leveleiken át lélegeznek!' },
+            { emoji: '🌰', prompt: 'A tölgyfa lehullott makkjából tavasszal új kis tölgycsemete csírázik.', ans: 'szaporodas', exp: 'A magból új növény lesz – így szaporodik a tölgyfa!' },
+            { emoji: '🌱', prompt: 'A nedves vattára tett babszem szára napról napra magasabbra nyúlik.', ans: 'novekedes', exp: 'Egyre magasabb és fejlettebb lesz – ez a növekedés!' }
+        ];
+        let game2Idx = 0;
+        let game2Locked = false;
+
+        function renderGame2() {
+            game2Locked = false;
+            const item = GAME2_ITEMS[game2Idx];
+            document.getElementById('game2Counter').textContent = `Példa: ${game2Idx + 1} / ${GAME2_ITEMS.length}`;
+            document.getElementById('game2Emoji').textContent = item.emoji;
+            document.getElementById('game2Prompt').textContent = item.prompt;
+            document.getElementById('game2Feedback').classList.add('hidden');
+            document.getElementById('game2NextBtn').classList.add('hidden');
+
+            const box = document.getElementById('game2Choices');
+            box.innerHTML = '';
+            PHENOM_OPTIONS.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.textContent = opt.label;
+                btn.className = 'bouncy-btn py-2.5 px-2 rounded-2xl border-2 border-slate-200 bg-white hover:bg-teal-50 font-black text-xs sm:text-sm text-slate-800';
+                btn.onclick = () => {
+                    if (game2Locked) return;
+                    const fb = document.getElementById('game2Feedback');
+                    fb.classList.remove('hidden');
+                    if (opt.id === item.ans) {
+                        game2Locked = true;
+                        Array.from(box.children).forEach(b => { b.disabled = true; });
+                        btn.className = 'py-2.5 px-2 rounded-2xl border-2 border-emerald-500 bg-emerald-100 font-black text-xs sm:text-sm text-emerald-950';
+                        addStars(1);
+                        fb.className = 'p-3.5 rounded-2xl text-center font-black text-xs sm:text-sm mb-3 bg-emerald-100 text-emerald-950 border-2 border-emerald-300';
+                        fb.textContent = `✅ Ügyes vagy! (+1 ⭐) ${item.exp}`;
+                        document.getElementById('game2NextBtn').classList.remove('hidden');
+                    } else {
+                        playTone('error');
+                        btn.className = 'py-2.5 px-2 rounded-2xl border-2 border-rose-400 bg-rose-50 font-bold text-xs sm:text-sm text-rose-900';
+                        fb.className = 'p-3.5 rounded-2xl text-center font-black text-xs sm:text-sm mb-3 bg-rose-100 text-rose-950 border-2 border-rose-300';
+                        fb.textContent = '❌ Nem egészen! Olvasd el újra a példát, mit csinál az élőlény!';
+                    }
+                };
+                box.appendChild(btn);
+            });
+        }
+
+        function nextGame2() {
+            playTone('click');
+            game2Idx = (game2Idx + 1) % GAME2_ITEMS.length;
+            renderGame2();
+        }
+
+        // 3. Játék: Élő vagy Élettelen? (10 kártya)
+        const GAME3_ITEMS = [
+            { emoji: '🐶', text: 'Kiskutya', ans: 'live', exp: 'A kiskutya élőlény: mozog, táplálkozik, lélegzik, növekszik és később szaporodni is képes!' },
+            { emoji: '🪨', text: 'Folyami kavics', ans: 'nonlive', exp: 'A kavics élettelen: nem lélegzik, nem táplálkozik, nem növekszik és nem szaporodik.' },
+            { emoji: '🌳', text: 'Tölgyfa', ans: 'live', exp: 'A tölgyfa élőlény! Bár egy helyben áll, a növények is lélegeznek, táplálkoznak, növekednek, szaporodnak és mozognak.' },
+            { emoji: '🚗', text: 'Személyautó', ans: 'nonlive', exp: 'Csapda! Az autó ugyan gurul és üzemanyagot kap, de ember készítette: nem lélegzik, nem nő meg és nem születnek kisautói!' },
+            { emoji: '🌷', text: 'Tulipán', ans: 'live', exp: 'A tulipán növény, tehát élőlény: nyitja-csukja szirmait, vizet szív fel, lélegzik, nő és szaporodik!' },
+            { emoji: '💧', text: 'Patak vize', ans: 'nonlive', exp: 'A víz élettelen dolog – nagyon fontos életkörülmény, de önmaga nem élőlény!' },
+            { emoji: '🦋', text: 'Pillangó', ans: 'live', exp: 'A pillangó állat, vagyis élőlény: mind az 5 életjelenség igaz rá!' },
+            { emoji: '☁️', text: 'Fehér felhő', ans: 'nonlive', exp: 'Csapda! A felhőt a szél mozgatja és nőhet a mérete, de apró vízcseppekből áll – nem lélegzik, nem táplálkozik, nem élőlény!' },
+            { emoji: '🍄', text: 'Erdei gomba', ans: 'live', exp: 'A gomba élőlény! Bár nem állat és nem is növény, növekszik, táplálkozik, lélegzik és spórákkal szaporodik.' },
+            { emoji: '🤖', text: 'Játékrobot', ans: 'nonlive', exp: 'Csapda! A robot világít és mozog, ha elemet tesznek bele, de nem nő, nem lélegzik és nem szaporodik – élettelen gép.' }
+        ];
+        let game3Idx = 0;
+        let game3Locked = false;
+
+        function renderGame3() {
+            game3Locked = false;
+            const item = GAME3_ITEMS[game3Idx];
+            document.getElementById('game3Counter').textContent = `Kártya: ${game3Idx + 1} / ${GAME3_ITEMS.length}`;
+            document.getElementById('game3Emoji').textContent = item.emoji;
+            document.getElementById('game3Prompt').textContent = item.text;
+            document.getElementById('game3Feedback').classList.add('hidden');
+            document.getElementById('game3NextBtn').classList.add('hidden');
+            document.getElementById('g3BtnLive').disabled = false;
+            document.getElementById('g3BtnNonlive').disabled = false;
+        }
+
+        function answerGame3(choice) {
+            if (game3Locked) return;
+            const item = GAME3_ITEMS[game3Idx];
+            const fb = document.getElementById('game3Feedback');
+            fb.classList.remove('hidden');
+            if (choice === item.ans) {
+                game3Locked = true;
+                document.getElementById('g3BtnLive').disabled = true;
+                document.getElementById('g3BtnNonlive').disabled = true;
+                addStars(1);
+                fb.className = 'p-3.5 rounded-2xl text-center font-black text-xs sm:text-sm mb-3 bg-emerald-100 text-emerald-950 border-2 border-emerald-300';
+                fb.textContent = `🌟 Helyes! (+1 ⭐) ${item.exp}`;
+                document.getElementById('game3NextBtn').classList.remove('hidden');
+            } else {
+                playTone('error');
+                fb.className = 'p-3.5 rounded-2xl text-center font-black text-xs sm:text-sm mb-3 bg-rose-100 text-rose-950 border-2 border-rose-300';
+                fb.textContent = '❌ Vigyázz, ne hagyd becsapni magad! Ellenőrizd mind az 5 életjelenséget (mozog, táplálkozik, lélegzik, szaporodik, növekszik)!';
+            }
+        }
+
+        function nextGame3() {
+            playTone('click');
+            game3Idx = (game3Idx + 1) % GAME3_ITEMS.length;
+            renderGame3();
+        }
+
+        // =====================================================
+        // 4. FÜL: 12-KÉRDÉSES ÖSSZEFOGLALÓ KVÍZ
+        // =====================================================
+        const QUIZ_QUESTIONS = [
+            {
+                q: 'Melyik sorban szerepel pontosan mind az 5 ÉLETJELENSÉG?',
+                opts: [
+                    'Mozgás, táplálkozás, légzés, szaporodás, növekedés',
+                    'Víz, fény, levegő, táplálék, hőmérséklet',
+                    'Olvadás, fagyás, párolgás, forrás, lecsapódás',
+                    'Alvás, futás, játék, úszás, repülés'
+                ],
+                ans: 0,
+                exp: 'Az élőlények 5 életjelensége: mozognak, táplálkoznak, lélegeznek, szaporodnak, növekednek.'
+            },
+            {
+                q: 'Mire van szükségük az élőlényeknek az élethez (mi az 5 ÉLETKÖRÜLMÉNY)?',
+                opts: [
+                    'Autóra, házra, ruhára, áramra, internetre',
+                    'Vízre, fényre, levegőre, táplálékra és megfelelő hőmérsékletre',
+                    'Hóra, jégre, kőre, szélre, fémre',
+                    'Mozgásra, légzésre, szaporodásra, növekedésre, játékra'
+                ],
+                ans: 1,
+                exp: 'Az élőlényeknek az élethez vízre, fényre, levegőre, táplálékra és megfelelő hőmérsékletre van szükségük.'
+            },
+            {
+                q: 'Melyik NEM életjelenség, hanem ÉLETKÖRÜLMÉNY?',
+                opts: ['A légzés', 'A szaporodás', 'A fény', 'A növekedés'],
+                ans: 2,
+                exp: 'A fény életkörülmény (amire szükség van); a légzés, szaporodás és növekedés életjelenségek.'
+            },
+            {
+                q: 'Melyik NEM életkörülmény, hanem ÉLETJELENSÉG?',
+                opts: ['A víz', 'A szaporodás', 'A levegő', 'A megfelelő hőmérséklet'],
+                ans: 1,
+                exp: 'A szaporodás életjelenség (az élőlény hozza létre az utódokat), a többi három életkörülmény.'
+            },
+            {
+                q: 'Igaz-e, hogy a növények is mozognak?',
+                opts: [
+                    'Nem, csak az állatok képesek bármilyen mozgásra',
+                    'Igen! Például a napraforgó a Nap felé fordul, a szirmok kinyílnak és becsukódnak',
+                    'Csak akkor, ha kitépi őket a szél',
+                    'Csak a fák sétálnak éjjel'
+                ],
+                ans: 1,
+                exp: 'A növények helyüket ugyan nem változtatják, de testrészeik mozognak (pl. fény felé fordulás, szirmok nyílása).'
+            },
+            {
+                q: 'Miért fontos életjelenség a SZAPORODÁS?',
+                opts: [
+                    'Mert ettől lesz melegebb a levegő',
+                    'Mert így jönnek létre utódok, és így marad fenn az élőlények faja',
+                    'Mert ettől szárad fel a pocsolya',
+                    'Mert a szaporodás az állatok alvása'
+                ],
+                ans: 1,
+                exp: 'A szaporodás során az élőlények utódokat hoznak létre, így nem hal ki a fajuk.'
+            },
+            {
+                q: 'Mi történik egy zöld szobanövénnyel, ha hetekig teljes sötétségben (fény nélkül) tartjuk?',
+                opts: [
+                    'Gyorsabban virágzik és szebb lesz',
+                    'Elsápad, elgyengül és elpusztul, mert fény nélkül nem tud táplálékot készíteni',
+                    'Állattá változik',
+                    'Semmi sem történik vele'
+                ],
+                ans: 1,
+                exp: 'A zöld növényeknek napfényre van szükségük ahhoz, hogy táplálékot készítsenek maguknak.'
+            },
+            {
+                q: 'Miért van szükség az élőlényeknek MEGFELELŐ HŐMÉRSÉKLETRE?',
+                opts: [
+                    'Mert túl nagy hidegben megfagynak, túl nagy hőségben pedig elpusztulnak',
+                    'Mert a hőmérő csak szobában mutat szépen',
+                    'Mert hidegben nincs levegő a Földön',
+                    'Csak az embereknek fontos a hőmérséklet, a növényeknek mindegy'
+                ],
+                ans: 0,
+                exp: 'A legtöbb élőlény csak bizonyos hőmérsékleti határok között tud élni: sem a fagy, sem a perzselő forróság nem jó nekik.'
+            },
+            {
+                q: 'Hogyan lélegeznek a vízben élő halak?',
+                opts: [
+                    'Egyáltalán nem lélegeznek',
+                    'Kopoltyújukkal veszik fel a vízben oldott levegőt (oxigént)',
+                    'Csak a szárazföldre ugorva vesznek levegőt',
+                    'A pikkelyeiken keresztül isznak'
+                ],
+                ans: 1,
+                exp: 'A halak is lélegeznek: kopoltyújuk segítségével szűrik ki a vízben oldott oxigént.'
+            },
+            {
+                q: 'Miért ÉLETTELEN az autó vagy az égen úszó felhő, pedig mindkettő mozog?',
+                opts: [
+                    'Mert túl gyorsan mennek',
+                    'Mert nem teljesül rájuk a többi életjelenség: nem lélegeznek, nem táplálkoznak, nem növekednek és nem szaporodnak',
+                    'Mert az autónak négy kereke van',
+                    'Az autó igazából élőlény'
+                ],
+                ans: 1,
+                exp: 'Attól, hogy valami mozog, még nem élőlény! Élőlényre mind az 5 életjelenség igaz.'
+            },
+            {
+                q: 'Miért van szükségük az élőlényeknek TÁPLÁLÉKRA?',
+                opts: [
+                    'Mert a táplálék ad energiát a mozgáshoz, növekedéshez és az életműködésekhez',
+                    'Csak azért, hogy szép színesek legyenek',
+                    'A táplálékra csak a téli hónapokban van szükség',
+                    'A növényeknek egyáltalán nincs szükségük semmilyen tápanyagra'
+                ],
+                ans: 0,
+                exp: 'A táplálék adja az energiát és az építőanyagot minden élőlény életéhez és növekedéséhez.'
+            },
+            {
+                q: 'Ha egy cserepes virágot sokáig elfelejtünk megöntözni és kiszárad, melyik életkörülmény hiányzik neki?',
+                opts: ['A levegő', 'A víz', 'A hőmérséklet', 'A fény'],
+                ans: 1,
+                exp: 'Öntözéssel vizet adunk a növénynek – víz nélkül a növény elhervad és kiszárad.'
+            }
+        ];
+
+        let qIdx = 0;
+        let qScore = 0;
+        let qSelected = null;
+
+        function renderQuiz() {
+            const box = document.getElementById('quizContainer');
+            if (qIdx >= QUIZ_QUESTIONS.length) {
+                const gotBonus = qScore >= 10;
+                box.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <div class="text-6xl">🏆🦋</div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-800">
+                            Gratulálok! Befejezted a Nagy Kvízt!
+                        </h2>
+                        <div class="inline-block bg-amber-50 border-2 border-amber-300 rounded-2xl px-6 py-3">
+                            <div class="text-xs font-extrabold text-amber-800 uppercase">Eredményed</div>
+                            <div class="text-3xl font-black text-amber-600">${qScore} / ${QUIZ_QUESTIONS.length} helyes válasz ⭐</div>
+                        </div>
+                        ${gotBonus ? `
+                            <div class="inline-block bg-emerald-100 border-2 border-emerald-300 text-emerald-950 font-black text-sm px-4 py-2 rounded-2xl">
+                                🎉 Szuper teljesítmény! +3 bónusz csillagot kaptál!
+                            </div>
+                        ` : ''}
+                        <p class="text-sm font-bold text-slate-600 max-w-md mx-auto">
+                            Most már biztosan tudod az 5 életjelenséget (mozgás, táplálkozás, légzés, szaporodás, növekedés) és az 5 életkörülményt (víz, fény, levegő, táplálék, megfelelő hőmérséklet)!
+                        </p>
+                        <div>
+                            <button onclick="restartQuiz()" class="bouncy-btn px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-lg">
+                                🔄 Kvíz újrakezdése
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const cur = QUIZ_QUESTIONS[qIdx];
+            box.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <span class="text-xs font-black uppercase bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+                        ${qIdx + 1} / ${QUIZ_QUESTIONS.length}. kérdés
+                    </span>
+                    <span class="text-xs font-extrabold text-amber-700">
+                        Helyes: ${qScore} ⭐
+                    </span>
+                </div>
+
+                <h3 class="text-base sm:text-xl font-black text-slate-800 mb-4 leading-snug">
+                    ${cur.q}
+                </h3>
+
+                <div class="space-y-2.5">
+                    ${cur.opts.map((opt, i) => {
+                        let cls = 'bg-white hover:bg-emerald-50 border-slate-200 text-slate-800';
+                        if (qSelected !== null) {
+                            if (i === cur.ans) {
+                                cls = 'bg-emerald-100 border-emerald-400 text-emerald-950';
+                            } else if (i === qSelected) {
+                                cls = 'bg-rose-100 border-rose-400 text-rose-950';
+                            } else {
+                                cls = 'bg-slate-50 border-slate-200 text-slate-400';
+                            }
+                        }
+                        return `
+                            <button onclick="selectQuizOption(${i})" ${qSelected !== null ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-2xl border-2 font-extrabold text-xs sm:text-sm transition flex items-center gap-3 ${cls}">
+                                <span class="w-7 h-7 rounded-xl bg-slate-100 text-slate-700 font-black flex items-center justify-center shrink-0 text-xs">
+                                    ${String.fromCharCode(65 + i)}
+                                </span>
+                                <span>${opt}</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+
+                ${qSelected !== null ? `
+                    <div class="mt-4 p-3.5 rounded-2xl border-2 ${qSelected === cur.ans ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-rose-50 border-rose-300 text-rose-950'} text-xs sm:text-sm font-bold">
+                        <div class="font-black mb-1">${qSelected === cur.ans ? '✅ Helyes válasz! (+1 ⭐)' : '❌ Most nem talált!'}</div>
+                        <div>${cur.exp}</div>
+                    </div>
+                    <div class="mt-4 text-right">
+                        <button onclick="nextQuizQuestion()" class="bouncy-btn px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm shadow">
+                            ${qIdx + 1 < QUIZ_QUESTIONS.length ? 'Következő kérdés ➡️' : 'Eredmény megtekintése 🏆'}
+                        </button>
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        function selectQuizOption(idx) {
+            if (qSelected !== null) return;
+            qSelected = idx;
+            const cur = QUIZ_QUESTIONS[qIdx];
+            if (idx === cur.ans) {
+                qScore++;
+                addStars(1);
+            } else {
+                playTone('error');
+            }
+            renderQuiz();
+        }
+
+        function nextQuizQuestion() {
+            playTone('click');
+            qIdx++;
+            qSelected = null;
+            if (qIdx >= QUIZ_QUESTIONS.length) {
+                if (qScore >= 10) {
+                    addStars(3);
+                }
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 95, spread: 80, origin: { y: 0.6 } });
+                }
+            }
+            renderQuiz();
+        }
+
+        function restartQuiz() {
+            playTone('click');
+            qIdx = 0;
+            qScore = 0;
+            qSelected = null;
+            renderQuiz();
+        }
+
+        // =====================================================
+        // INDÍTÁS
+        // =====================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            refreshStars();
+            if (window.LauraApp && LauraApp.onUpdate) {
+                LauraApp.onUpdate(refreshStars);
+            }
+            renderPhenomenon();
+            renderHabitat();
+            renderGame1();
+            renderGame2();
+            renderGame3();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>

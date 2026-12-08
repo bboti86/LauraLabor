@@ -69,7 +69,7 @@
                 <div class="summary-stat-card theme-tint wide-mobile">
                     <span class="summary-stat-icon">🎯</span>
                     <div>
-                        <div class="summary-stat-value" id="summaryActiveModules">0 / 17</div>
+                        <div class="summary-stat-value" id="summaryActiveModules">0 / 22</div>
                         <div class="summary-stat-label">Kipróbált modul</div>
                     </div>
                 </div>
@@ -260,6 +260,13 @@
                     <span>🌧️ A víz körforgása és a halmazállapotok összefoglalása</span>
                     <span class="app-btn-right">
                         <span class="lesson-star-badge empty" id="badge-vizkorforgas">⭐ 0</span>
+                        <span class="icon">👉</span>
+                    </span>
+                </a>
+                <a href="./eletkorulmenyek-eletjelensegek.html" class="app-btn" data-lesson-id="eletkorulmenyek">
+                    <span>🦋 Életkörülmények és életjelenségek</span>
+                    <span class="app-btn-right">
+                        <span class="lesson-star-badge empty" id="badge-eletkorulmenyek">⭐ 0</span>
                         <span class="icon">👉</span>
                     </span>
                 </a>
@@ -605,7 +612,8 @@
                     { id: 'vizlabor', label: '💧 Folyadékok világa' },
                     { id: 'legnemu', label: '🎈 Légnemű anyagok világa' },
                     { id: 'suruseg', label: '🧪 Sűrűség és kísérletek' },
-                    { id: 'vizkorforgas', label: '🌧️ A víz körforgása és halmazállapotok' }
+                    { id: 'vizkorforgas', label: '🌧️ A víz körforgása és halmazállapotok' },
+                    { id: 'eletkorulmenyek', label: '🦋 Életkörülmények és életjelenségek' }
                 ]
             },
             {
@@ -638,7 +646,7 @@
             }
 
             // Lecke-jelvények és láthatóság frissítése
-            const lessonIds = ['szorzas', 'maradekos', 'ketjegyu', 'muveletisorrend', 'szoveges', 'geometria', 'szovegertes', 'pcreszek', 'billentyuzet', 'eger', 'windows', 'szilard', 'vizlabor', 'legnemu', 'suruseg', 'vizkorforgas', 'angol_szinek', 'angol_szamok', 'angol_iskola', 'enek_ritmus'];
+            const lessonIds = ['szorzas', 'maradekos', 'ketjegyu', 'muveletisorrend', 'szoveges', 'geometria', 'szovegertes', 'pcreszek', 'billentyuzet', 'eger', 'windows', 'szilard', 'vizlabor', 'legnemu', 'suruseg', 'vizkorforgas', 'eletkorulmenyek', 'angol_szinek', 'angol_szamok', 'angol_iskola', 'enek_ritmus'];
             let activeModules = (felmeroStats.tested > 0 && !hiddenSet.has('felmero')) ? 1 : 0;
 
             lessonIds.forEach(id => {
@@ -690,7 +698,7 @@
             const readingStars = LauraApp.getStars('szovegertes');
             const englishStars = LauraApp.getStars('angol_szinek') + LauraApp.getStars('angol_szamok') + LauraApp.getStars('angol_iskola');
             const digiStars = LauraApp.getStars('pcreszek') + LauraApp.getStars('billentyuzet') + LauraApp.getStars('eger') + LauraApp.getStars('windows');
-            const natureStars = LauraApp.getStars('szilard') + LauraApp.getStars('vizlabor') + LauraApp.getStars('legnemu') + LauraApp.getStars('suruseg') + LauraApp.getStars('vizkorforgas');
+            const natureStars = LauraApp.getStars('szilard') + LauraApp.getStars('vizlabor') + LauraApp.getStars('legnemu') + LauraApp.getStars('suruseg') + LauraApp.getStars('vizkorforgas') + LauraApp.getStars('eletkorulmenyek');
             const musicStars = LauraApp.getStars('enek_ritmus');
 
             document.getElementById('cat-stars-math').textContent = `⭐ ${mathStars}`;

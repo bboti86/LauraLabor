@@ -38,7 +38,8 @@
         'eger',
         'windows',
         'enek_ritmus',
-        'geometria'
+        'geometria',
+        'eletkorulmenyek'
     ];
 
     function generateRandomCloudCode() {
@@ -82,7 +83,8 @@
                 eger: 0,
                 windows: 0,
                 enek_ritmus: 0,
-                geometria: 0
+                geometria: 0,
+                eletkorulmenyek: 0
             },
             hiddenLessons: [],
             hiddenLessonsUpdatedAt: 0,

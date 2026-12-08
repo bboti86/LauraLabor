@@ -1,4 +1,4 @@
-const CACHE_NAME = 'laura-tanulosarka-v38';
+const CACHE_NAME = 'laura-tanulosarka-v39';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const ASSETS_TO_CACHE = [
   './folyadekok.html',
   './suruseg.html',
   './viz-korforgasa.html',
+  './eletkorulmenyek-eletjelensegek.html',
   './pcreszek.html',
   './billentyuzet.html',
   './eger.html',
